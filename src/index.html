@@ -2174,6 +2174,44 @@
                     <span class="stack-tag">Docker</span>
                     <span class="stack-tag">GitHub Actions</span>
                   </div>
+
+                  <!-- Framed Sentinel CLI Demo (Click to Pause/Play, Expand Button for Lightbox) -->
+                  <div
+                    class="project-video-wrap project-video-wrap--left"
+                    onclick="toggleVideoPlayback(this)"
+                    title="Click video to pause or resume"
+                  >
+                    <div class="video-frame-header">
+                      <div class="video-frame-left">
+                        <div class="video-frame-dots" aria-hidden="true">
+                          <span></span><span></span><span></span>
+                        </div>
+                        <span class="video-badge">CLI · Live RCA</span>
+                      </div>
+                      <div class="video-frame-actions">
+                        <span class="video-state-pill">Pause</span>
+                        <button
+                          type="button"
+                          class="video-expand-btn"
+                          onclick="openVideoModal(event, this)"
+                          aria-label="Expand Sentinel CLI video"
+                        >
+                          &#x2922; Expand
+                        </button>
+                      </div>
+                    </div>
+                    <div class="video-viewport">
+                      <video
+                        src="videos/sentinel-demo.mp4"
+                        poster="images/sentinel-poster.jpg"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="metadata"
+                      ></video>
+                    </div>
+                  </div>
                 </div>
               </div>
 

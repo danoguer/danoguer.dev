@@ -127,7 +127,11 @@ data "aws_iam_policy_document" "github_actions_plan" {
       "lambda:GetPolicy",
       "lambda:ListTags"
     ]
-    resources = ["arn:aws:lambda:eu-west-1:${data.aws_caller_identity.current.account_id}:function:aws-portfolio-contact-backend"]
+    resources = [
+      "arn:aws:lambda:eu-west-1:${data.aws_caller_identity.current.account_id}:function:aws-portfolio-contact-backend",
+      "arn:aws:lambda:us-east-1:${data.aws_caller_identity.current.account_id}:function:aws-portfolio-edge-security-headers",
+      "arn:aws:lambda:us-east-1:${data.aws_caller_identity.current.account_id}:function:aws-portfolio-edge-security-headers:*"
+    ]
   }
 
   statement {
@@ -139,7 +143,10 @@ data "aws_iam_policy_document" "github_actions_plan" {
       "iam:ListRolePolicies",
       "iam:ListRoleTags"
     ]
-    resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-portfolio-contact-lambda-role"]
+    resources = [
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-portfolio-contact-lambda-role",
+      "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-portfolio-edge-security-headers-role"
+    ]
   }
 
   statement {
@@ -150,6 +157,12 @@ data "aws_iam_policy_document" "github_actions_plan" {
       "iam:ListPolicyVersions"
     ]
     resources = ["arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/aws-portfolio-contact-lambda-policy"]
+  }
+
+  statement {
+    sid       = "ReadContactRateLimitTable"
+    actions   = ["dynamodb:DescribeTable", "dynamodb:ListTagsOfResource"]
+    resources = ["arn:aws:dynamodb:eu-west-1:${data.aws_caller_identity.current.account_id}:table/aws-portfolio-contact-rate-limit"]
   }
 }
 

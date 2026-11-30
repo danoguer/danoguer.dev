@@ -49,6 +49,27 @@ func TestParseContactRequestRejectsInvalidInput(t *testing.T) {
 	}
 }
 
+type fakeContactRateLimiter struct {
+	allowed  bool
+	calls    int
+	sourceIP string
+}
+
+func (limiter *fakeContactRateLimiter) Allow(_ context.Context, sourceIP string) (bool, error) {
+	limiter.calls++
+	limiter.sourceIP = sourceIP
+	return limiter.allowed, nil
+}
+
+func setContactLimiterForTest(t *testing.T, limiter contactRateLimiter) {
+	t.Helper()
+	previousLimiter, previousErr := contactLimiter, initializationErr
+	contactLimiter, initializationErr = limiter, nil
+	t.Cleanup(func() {
+		contactLimiter, initializationErr = previousLimiter, previousErr
+	})
+}
+
 func TestHandlerRejectsNonPostMethods(t *testing.T) {
 	var request events.LambdaFunctionURLRequest
 	if err := json.Unmarshal([]byte(`{"version":"2.0","requestContext":{"http":{"method":"GET"}}}`), &request); err != nil {
@@ -61,5 +82,47 @@ func TestHandlerRejectsNonPostMethods(t *testing.T) {
 	}
 	if response.StatusCode != 405 {
 		t.Fatalf("handler() status = %d, want 405", response.StatusCode)
+	}
+}
+
+func TestHandlerRateLimitsPostRequestsBeforeParsing(t *testing.T) {
+	limiter := &fakeContactRateLimiter{allowed: false}
+	setContactLimiterForTest(t, limiter)
+
+	var request events.LambdaFunctionURLRequest
+	if err := json.Unmarshal([]byte(`{"version":"2.0","requestContext":{"http":{"method":"POST","sourceIp":"203.0.113.8"}}}`), &request); err != nil {
+		t.Fatal(err)
+	}
+
+	response, err := handler(context.Background(), request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.StatusCode != 429 {
+		t.Fatalf("handler() status = %d, want 429", response.StatusCode)
+	}
+	if limiter.calls != 1 || limiter.sourceIP != "203.0.113.8" {
+		t.Fatalf("rate limiter calls/source IP = %d/%q, want 1/203.0.113.8", limiter.calls, limiter.sourceIP)
+	}
+}
+
+func TestHandlerDoesNotRateLimitCorsPreflight(t *testing.T) {
+	limiter := &fakeContactRateLimiter{allowed: false}
+	setContactLimiterForTest(t, limiter)
+
+	var request events.LambdaFunctionURLRequest
+	if err := json.Unmarshal([]byte(`{"version":"2.0","requestContext":{"http":{"method":"OPTIONS","sourceIp":"203.0.113.8"}}}`), &request); err != nil {
+		t.Fatal(err)
+	}
+
+	response, err := handler(context.Background(), request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.StatusCode != 200 {
+		t.Fatalf("handler() status = %d, want 200", response.StatusCode)
+	}
+	if limiter.calls != 0 {
+		t.Fatalf("rate limiter calls = %d, want 0", limiter.calls)
 	}
 }

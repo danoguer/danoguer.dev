@@ -15,6 +15,7 @@ import (
 	"github.com/aws/aws-lambda-go/lambda"
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
 	"github.com/aws/aws-sdk-go-v2/service/ses"
 	"github.com/aws/aws-sdk-go-v2/service/ses/types"
 )
@@ -33,10 +34,24 @@ const (
 )
 
 var sesClient *ses.Client
+var contactLimiter contactRateLimiter
+var initializationErr error
 
 func init() {
-	cfg, _ := config.LoadDefaultConfig(context.TODO(), config.WithRegion("eu-west-1"))
+	cfg, err := config.LoadDefaultConfig(context.TODO(), config.WithRegion("eu-west-1"))
+	if err != nil {
+		initializationErr = fmt.Errorf("load AWS configuration: %w", err)
+		return
+	}
+
 	sesClient = ses.NewFromConfig(cfg)
+	tableName := os.Getenv("RATE_LIMIT_TABLE")
+	if tableName == "" {
+		initializationErr = errors.New("RATE_LIMIT_TABLE is not configured")
+		return
+	}
+
+	contactLimiter = newDynamoDBRateLimiter(dynamodb.NewFromConfig(cfg), tableName, maxContactRequestsPerHour)
 }
 
 func handler(ctx context.Context, request events.LambdaFunctionURLRequest) (events.LambdaFunctionURLResponse, error) {
@@ -53,6 +68,20 @@ func handler(ctx context.Context, request events.LambdaFunctionURLRequest) (even
 	if request.RequestContext.HTTP.Method != "POST" {
 		headers["Allow"] = "POST, OPTIONS"
 		return events.LambdaFunctionURLResponse{StatusCode: 405, Headers: headers, Body: "Method not allowed"}, nil
+	}
+
+	if initializationErr != nil {
+		fmt.Printf("Error inicializando el formulario de contacto: %v\n", initializationErr)
+		return events.LambdaFunctionURLResponse{StatusCode: 500, Headers: headers, Body: "Unable to process request"}, nil
+	}
+
+	allowed, err := contactLimiter.Allow(ctx, request.RequestContext.HTTP.SourceIP)
+	if err != nil {
+		fmt.Printf("Error aplicando rate limit al formulario: %v\n", err)
+		return events.LambdaFunctionURLResponse{StatusCode: 500, Headers: headers, Body: "Unable to process request"}, nil
+	}
+	if !allowed {
+		return events.LambdaFunctionURLResponse{StatusCode: 429, Headers: headers, Body: "Too many requests. Try again later."}, nil
 	}
 
 	req, err := parseContactRequest(request.Body)

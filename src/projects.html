@@ -1944,7 +1944,7 @@
                       <span class="decision-mark">+</span>
                       <div>
                         <strong>Edge-injected security policies.</strong>
-                        Lambda@Edge intercepts every request to inject strict HSTS, CSP, and X-Content-Type headers directly before client delivery.
+                        Lambda@Edge adds HSTS, CSP, and X-Content-Type headers to client responses.
                       </div>
                     </div>
                   </div>
@@ -2305,7 +2305,7 @@
         { title: "01 · OIDC Keyless Deployments", desc: "GitHub Actions authenticates directly with AWS IAM via short-lived OpenID Connect JWT tokens, eliminating static long-lived credentials." },
         { title: "02 · Declarative State via Terraform", desc: "Complete cloud topology provisioned as code with encrypted S3 remote state storage and DynamoDB locking." },
         { title: "03 · Edge CDN & OAC Cloaking", desc: "Global CloudFront edge caching backed by Origin Access Control, completely isolating the private S3 storage origin from the public web." },
-        { title: "04 · Edge Security & DNS", desc: "Lambda@Edge injects strict Content-Security-Policy headers while Route 53 and ACM manage automated TLS certificates." }
+        { title: "04 · Edge Security & DNS", desc: "Lambda@Edge injects a Content-Security-Policy and security headers while Route 53 and ACM manage TLS certificates." }
       ]
     };
 
@@ -2410,6 +2410,9 @@
           statusDiv.innerText = "> Payload transmitted successfully. I will be in touch.";
           statusDiv.classList.add("success");
           document.getElementById("contactForm").reset();
+        } else if (response.status === 429) {
+          statusDiv.innerText = "> Submission limit reached. Please try again later.";
+          statusDiv.classList.add("error");
         } else {
           throw new Error("Transmission failed.");
         }

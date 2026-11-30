@@ -1354,6 +1354,9 @@
           statusDiv.innerText = "> Payload transmitted successfully. I will be in touch.";
           statusDiv.classList.add("success");
           document.getElementById("contactForm").reset();
+        } else if (response.status === 429) {
+          statusDiv.innerText = "> Submission limit reached. Please try again later.";
+          statusDiv.classList.add("error");
         } else {
           throw new Error("Transmission failed.");
         }

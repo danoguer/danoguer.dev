@@ -193,7 +193,6 @@
       margin-left: auto;
     }
 
-    /* CV BUTTON HEADER */
     .cv-btn-pill {
       display: inline-flex;
       align-items: center;
@@ -403,7 +402,6 @@
       transform: translateY(-2px);
     }
 
-    /* Hero CV terminal-style trigger */
     .hero-cv-btn {
       color: var(--gold) !important;
       font-weight: 600;
@@ -832,12 +830,14 @@
       font-family: var(--mono);
       font-size: 12px;
       color: var(--gold);
+      margin-bottom: 24px;
     }
 
     .project-visual-main {
       position: relative;
       z-index: 2;
       margin: auto 0;
+      width: 100%;
     }
 
     .project-name {
@@ -864,7 +864,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 30px;
+      margin-top: 26px;
     }
 
     .stack-tag {
@@ -875,6 +875,212 @@
       font-family: var(--mono);
       font-size: 10px;
       color: var(--text-dim);
+    }
+
+    /* =========================================================
+       FRAMED INTERACTIVE VIDEO VIEWPORT
+       ========================================================= */
+
+    .project-video-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      margin-top: 22px;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid var(--line-light);
+      background: linear-gradient(180deg, #131317 0%, #070708 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 10px 28px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition:
+        border-color 0.25s var(--ease),
+        box-shadow 0.25s var(--ease),
+        transform 0.25s var(--ease);
+    }
+
+    .project-video-wrap:hover {
+      border-color: rgba(216, 168, 104, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(216, 168, 104, 0.14),
+        0 12px 32px rgba(0, 0, 0, 0.65),
+        0 0 20px var(--gold-soft);
+    }
+
+    .project-video-wrap--left {
+      margin-top: 28px;
+    }
+
+    .video-frame-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px 8px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 5px;
+      user-select: none;
+    }
+
+    .video-frame-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .video-frame-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .video-frame-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-light);
+    }
+
+    .video-frame-dots span:first-child {
+      background: rgba(216, 168, 104, 0.65);
+    }
+
+    .video-badge {
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .video-frame-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .video-state-pill,
+    .video-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(216, 168, 104, 0.08);
+      border: 1px solid rgba(216, 168, 104, 0.25);
+      color: var(--text-dim);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .video-expand-btn {
+      cursor: pointer;
+      color: var(--gold);
+      border-color: rgba(216, 168, 104, 0.35);
+    }
+
+    .video-expand-btn:hover {
+      color: var(--gold-hover);
+      background: rgba(216, 168, 104, 0.18);
+      border-color: var(--gold);
+    }
+
+    .project-video-wrap:hover .video-state-pill {
+      color: var(--gold);
+      border-color: rgba(216, 168, 104, 0.5);
+    }
+
+    .project-video-wrap.is-paused .video-state-pill {
+      color: var(--gold);
+      background: rgba(216, 168, 104, 0.16);
+      border-color: var(--gold);
+    }
+
+    .video-viewport {
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #050506;
+    }
+
+    .video-viewport video {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.2s var(--ease);
+    }
+
+    .project-video-wrap.is-paused .video-viewport video {
+      opacity: 0.72;
+    }
+
+    /* =========================================================
+       EXPANDED VIDEO LIGHTBOX MODAL
+       ========================================================= */
+
+    .video-modal-card {
+      background: var(--bg-raised);
+      border: 1px solid rgba(216, 168, 104, 0.45);
+      border-radius: 10px;
+      padding: 16px 18px 18px;
+      width: min(94vw, 1180px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 32px var(--gold-glow);
+      position: relative;
+      animation: modalScaleUp 0.25s var(--ease) forwards;
+    }
+
+    .video-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .video-modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .video-modal-hint {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line-light);
+      background: var(--bg);
+    }
+
+    .video-modal-viewport {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      background: #050506;
+      cursor: pointer;
+    }
+
+    .video-modal-viewport video {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      display: block;
     }
 
     .project-content {
@@ -1178,7 +1384,7 @@
     }
 
     /* =========================================================
-       CONTACT CARD OVERLAY (MODAL)
+       MODALS (CONTACT, CV & VIDEO LIGHTBOX)
        ========================================================= */
 
     .contact-card-overlay {
@@ -1637,6 +1843,10 @@
         flex-wrap: wrap;
         gap: 20px;
       }
+
+      .video-modal-card {
+        padding: 12px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -1674,7 +1884,7 @@
       }
 
       .project-name {
-        font-size: 38px;
+        font-size: 32px;
       }
 
       .project-content {
@@ -1683,6 +1893,10 @@
 
       .pipeline-bar {
         grid-template-columns: 1fr 1fr;
+      }
+
+      .video-state-pill {
+        display: none;
       }
     }
   </style>
@@ -1704,7 +1918,6 @@
       </nav>
 
       <div class="header-actions">
-        <!-- SINGLE CLEAN CV BUTTON (NO ARROWS) -->
         <button type="button" class="cv-btn-pill" onclick="openCvModal()" aria-label="Open CV options">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -1715,7 +1928,6 @@
           <span>CV</span>
         </button>
 
-        <!-- OPEN TO WORK STATUS -->
         <div class="status-pill">
           <span class="status-dot"></span>
           Open to work
@@ -1798,7 +2010,6 @@
             <span>↓</span>
           </a>
 
-          <!-- CLEAN TERMINAL STYLE CV BUTTON (NO RESUME, NO ARROWS) -->
           <button type="button" class="hero-cv-btn" onclick="openCvModal()">
             [ CV ]
           </button>
@@ -1919,7 +2130,7 @@
       </section>
 
       <!-- ===================================================
-            SELECTED SYSTEMS (SENTINEL & CLOUDFORGE)
+            SELECTED SYSTEMS (SENTINEL & ELEMENTAL ARENA)
             ================================================= -->
 
       <section id="systems" class="section projects-viewport">
@@ -2056,9 +2267,9 @@
           </article>
 
           <!-- ===============================================
-                CLOUDFORGE
+                ELEMENTAL ARENA
                 =============================================== -->
-          <article class="project" id="cloudforge">
+          <article class="project" id="elemental">
             <div class="project-inner">
 
               <!-- VISUAL -->
@@ -2069,19 +2280,59 @@
 
                 <div class="project-visual-main">
                   <h2 class="project-name">
-                    CloudForge
+                    Elemental Arena
                   </h2>
                   <div class="project-role">
-                    Automated Cloud Infrastructure &amp; IaC
+                    Multi-Service Platform &amp; Real-Time Observability
                   </div>
 
                   <div class="project-stack-large">
-                    <span class="stack-tag">AWS</span>
-                    <span class="stack-tag">Terraform</span>
-                    <span class="stack-tag">Ansible</span>
                     <span class="stack-tag">Docker</span>
-                    <span class="stack-tag">Linux</span>
-                    <span class="stack-tag">GitHub Actions</span>
+                    <span class="stack-tag">Nginx</span>
+                    <span class="stack-tag">Prometheus</span>
+                    <span class="stack-tag">Grafana</span>
+                    <span class="stack-tag">Node.js</span>
+                    <span class="stack-tag">Socket.IO</span>
+                    <span class="stack-tag">Laravel</span>
+                    <span class="stack-tag">MySQL</span>
+                  </div>
+
+                  <!-- Framed Gameplay Preview (Click to Pause/Play, Expand Button for Lightbox) -->
+                  <div
+                    class="project-video-wrap project-video-wrap--left"
+                    onclick="toggleVideoPlayback(this)"
+                    title="Click video to pause or resume"
+                  >
+                    <div class="video-frame-header">
+                      <div class="video-frame-left">
+                        <div class="video-frame-dots" aria-hidden="true">
+                          <span></span><span></span><span></span>
+                        </div>
+                        <span class="video-badge">Client · 60 FPS</span>
+                      </div>
+                      <div class="video-frame-actions">
+                        <span class="video-state-pill">Pause</span>
+                        <button
+                          type="button"
+                          class="video-expand-btn"
+                          onclick="openVideoModal(event, this)"
+                          aria-label="Expand client gameplay video"
+                        >
+                          &#x2922; Expand
+                        </button>
+                      </div>
+                    </div>
+                    <div class="video-viewport">
+                      <video
+                        src="videos/game-demo.mp4"
+                        poster="images/game-poster.jpg"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="metadata"
+                      ></video>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2093,10 +2344,10 @@
                     What it is
                   </div>
                   <p class="project-description">
-                    A production-style AWS environment built around
-                    infrastructure-as-code, automated host
-                    configuration and reproducible containerized
-                    deployments.
+                    A 9-container microservices architecture powering a
+                    real-time multiplayer browser game, fronted by a TLS
+                    reverse proxy and monitored through live Prometheus and
+                    Grafana telemetry.
                   </p>
                 </div>
 
@@ -2105,10 +2356,10 @@
                     The problem
                   </div>
                   <p>
-                    Cloud environments become fragile when networking,
-                    operating-system configuration and application
-                    deployment are mixed together. CloudForge separates
-                    those responsibilities into explicit layers.
+                    Authoritative 60 FPS game physics, persistent relational
+                    data and session authentication have conflicting runtime
+                    demands. Coupling them into a single process creates
+                    bottlenecks and blind spots under live WebSocket load.
                   </p>
                 </div>
 
@@ -2118,56 +2369,87 @@
                   </div>
                   <div class="pipeline-container">
                     <div class="pipeline-bar">
-                      <button type="button" class="pipeline-step active" onclick="setPipelineStage('cloudforge', 0)">01 Terraform</button>
-                      <button type="button" class="pipeline-step" onclick="setPipelineStage('cloudforge', 1)">02 Ansible</button>
-                      <button type="button" class="pipeline-step" onclick="setPipelineStage('cloudforge', 2)">03 AWS Infra</button>
-                      <button type="button" class="pipeline-step" onclick="setPipelineStage('cloudforge', 3)">04 Docker</button>
+                      <button type="button" class="pipeline-step active" onclick="setPipelineStage('elemental', 0)">01 Ingress</button>
+                      <button type="button" class="pipeline-step" onclick="setPipelineStage('elemental', 1)">02 Services</button>
+                      <button type="button" class="pipeline-step" onclick="setPipelineStage('elemental', 2)">03 Telemetry</button>
+                      <button type="button" class="pipeline-step" onclick="setPipelineStage('elemental', 3)">04 Recovery</button>
                     </div>
-                    <div class="pipeline-desc" id="cloudforge-pipeline-desc">
-                      <strong>01 · Terraform Provisioning</strong>
-                      Declarative VPC, subnets, Security Groups, EC2 instances, and least-privilege IAM roles with remote S3 state locking.
+                    <div class="pipeline-desc" id="elemental-pipeline-desc">
+                      <strong>01 · Nginx TLS Ingress</strong>
+                      Terminates HTTPS (TLS 1.2/1.3) and routes HTTP API calls, Socket.IO WebSockets, and internal monitoring dashboards through a single entry point.
                     </div>
                   </div>
                 </div>
 
                 <div class="project-block">
                   <div class="project-label">
-                    Engineering decisions
+                    Engineering decisions &amp; Live Telemetry
                   </div>
                   <div class="decisions">
                     <div class="decision">
                       <span class="decision-mark">+</span>
                       <div>
-                        <strong>Strict layer separation.</strong>
-                        Terraform provisions infrastructure while
-                        Ansible owns host configuration and runtime
-                        deployment.
+                        <strong>Service &amp; network isolation.</strong>
+                        Separates Laravel auth, MySQL persistence, React UI and
+                        the Socket.IO match engine across internal Compose networks
+                        with zero exposed database ports.
                       </div>
                     </div>
 
                     <div class="decision">
                       <span class="decision-mark">+</span>
                       <div>
-                        <strong>Network isolation.</strong>
-                        Internal services remain private while Nginx
-                        acts as the controlled application ingress.
+                        <strong>Live observability &amp; DR.</strong>
+                        Prometheus scrapes container metrics via cAdvisor at 5s
+                        intervals into provisioned Grafana dashboards, backed by
+                        healthchecks and automated backup/restore scripts.
                       </div>
+                    </div>
+                  </div>
+
+                  <!-- Framed Telemetry Dashboard (Click to Pause/Play, Expand Button for Lightbox) -->
+                  <div
+                    class="project-video-wrap"
+                    onclick="toggleVideoPlayback(this)"
+                    title="Click video to pause or resume"
+                  >
+                    <div class="video-frame-header">
+                      <div class="video-frame-left">
+                        <div class="video-frame-dots" aria-hidden="true">
+                          <span></span><span></span><span></span>
+                        </div>
+                        <span class="video-badge">Grafana · Live Metrics</span>
+                      </div>
+                      <div class="video-frame-actions">
+                        <span class="video-state-pill">Pause</span>
+                        <button
+                          type="button"
+                          class="video-expand-btn"
+                          onclick="openVideoModal(event, this)"
+                          aria-label="Expand Grafana live telemetry video"
+                        >
+                          &#x2922; Expand
+                        </button>
+                      </div>
+                    </div>
+                    <div class="video-viewport">
+                      <video
+                        src="videos/telemetry-demo.mp4"
+                        poster="images/telemetry-poster.jpg"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="metadata"
+                      ></video>
                     </div>
                   </div>
                 </div>
 
                 <div class="project-footer">
                   <span class="project-type">
-                    Cloud / Infrastructure / IaC
+                    Microservices / Networking / Observability
                   </span>
-                  <a
-                    href="https://github.com/danoguer/cloudforge"
-                    target="_blank"
-                    rel="noopener"
-                    class="project-link"
-                  >
-                    View repository →
-                  </a>
                 </div>
 
               </div>
@@ -2264,7 +2546,7 @@
           <div class="summary-item">
             <span class="summary-tag">Edge Hardening</span>
             <p>
-              Lambda@Edge applies strict Content-Security-Policy and security headers at the edge, while Route 53 and ACM ensure HTTPS delivery.
+              Lambda@Edge applies a Content-Security-Policy and security headers at the edge, while Route 53 and ACM ensure HTTPS delivery.
             </p>
           </div>
         </div>
@@ -2316,6 +2598,32 @@
 
     </div>
   </main>
+
+  <!-- =======================================================
+        VIDEO LIGHTBOX MODAL
+        ======================================================== -->
+
+  <div id="videoOverlay" class="contact-card-overlay" onclick="handleVideoOverlayClick(event)">
+    <div class="video-modal-card">
+      <div class="video-modal-header">
+        <div class="video-modal-meta">
+          <div class="contact-card-title" id="videoModalTitle">// Live View</div>
+          <span class="video-modal-hint" id="videoModalState">Click video to pause</span>
+        </div>
+        <button type="button" class="contact-card-close" onclick="closeVideoModal()" aria-label="Close expanded video">&times;</button>
+      </div>
+
+      <div class="video-modal-viewport" onclick="toggleModalVideoPlayback()" title="Click to pause or resume">
+        <video
+          id="videoModalPlayer"
+          autoplay
+          loop
+          muted
+          playsinline
+        ></video>
+      </div>
+    </div>
+  </div>
 
   <!-- =======================================================
         CV SELECTION MODAL
@@ -2424,11 +2732,11 @@
         { title: "03 · Gemini Inference", desc: "Structured system context is dispatched to the Gemini API with strict operational constraints against speculative output." },
         { title: "04 · Actionable RCA", desc: "Generates clear root-cause hypotheses accompanied by actionable remediation commands and verified runbooks." }
       ],
-      cloudforge: [
-        { title: "01 · Terraform Provisioning", desc: "Declarative VPC, subnets, Security Groups, EC2 instances, and least-privilege IAM roles with remote S3 state locking." },
-        { title: "02 · Ansible Automation", desc: "Idempotent host configuration, OS hardening, security baseline setup, and automated Docker runtime deployment." },
-        { title: "03 · AWS Architecture", desc: "Isolated network topology with custom CIDR blocks, private subnets, and strict egress/ingress rules." },
-        { title: "04 · Container Runtime", desc: "Multi-container application services running on isolated Docker bridge networks for full local and remote parity." }
+      elemental: [
+        { title: "01 · Nginx TLS Ingress", desc: "Terminates HTTPS (TLS 1.2/1.3) and routes HTTP API calls, Socket.IO WebSockets, and internal monitoring dashboards through a single entry point." },
+        { title: "02 · Decoupled Microservices", desc: "Isolates the Node.js/Socket.IO 60 FPS match server from the Laravel authentication API and MySQL 8.4 database across private bridge networks." },
+        { title: "03 · Prometheus & Grafana", desc: "Scrapes container CPU, memory and network I/O metrics every 5 seconds with provisioned dashboards and alert rules for target availability." },
+        { title: "04 · Healthchecks & DR", desc: "Enforces dependency startup ordering via service healthchecks alongside scripted MySQL backup and restore workflows with 7-day retention." }
       ]
     };
 
@@ -2445,6 +2753,92 @@
       const stage = pipelineData[project][index];
       if (descBox && stage) {
         descBox.innerHTML = `<strong>${stage.title}</strong>${stage.desc}`;
+      }
+    }
+
+    /* VIDEO CLICK-TO-PAUSE / PLAY */
+    function toggleVideoPlayback(wrapper) {
+      const video = wrapper.querySelector("video");
+      const pill = wrapper.querySelector(".video-state-pill");
+      if (!video) return;
+
+      if (video.paused) {
+        video.play();
+        wrapper.classList.remove("is-paused");
+        if (pill) pill.textContent = "Pause";
+      } else {
+        video.pause();
+        wrapper.classList.add("is-paused");
+        if (pill) pill.textContent = "Paused";
+      }
+    }
+
+    /* EXPANDED VIDEO LIGHTBOX LOGIC */
+    function openVideoModal(event, button) {
+      event.stopPropagation();
+
+      const wrapper = button.closest(".project-video-wrap");
+      const sourceVideo = wrapper ? wrapper.querySelector("video") : null;
+      const badge = wrapper ? wrapper.querySelector(".video-badge") : null;
+
+      const overlay = document.getElementById("videoOverlay");
+      const modalPlayer = document.getElementById("videoModalPlayer");
+      const modalTitle = document.getElementById("videoModalTitle");
+      const modalState = document.getElementById("videoModalState");
+
+      if (!overlay || !modalPlayer || !sourceVideo) return;
+
+      modalPlayer.src = sourceVideo.currentSrc || sourceVideo.getAttribute("src");
+      modalPlayer.poster = sourceVideo.getAttribute("poster") || "";
+      modalPlayer.currentTime = sourceVideo.currentTime || 0;
+
+      if (modalTitle && badge) {
+        modalTitle.textContent = `// ${badge.textContent}`;
+      }
+
+      if (modalState) {
+        modalState.textContent = "Click video to pause";
+      }
+
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+      modalPlayer.play();
+    }
+
+    function toggleModalVideoPlayback() {
+      const modalPlayer = document.getElementById("videoModalPlayer");
+      const modalState = document.getElementById("videoModalState");
+      if (!modalPlayer) return;
+
+      if (modalPlayer.paused) {
+        modalPlayer.play();
+        if (modalState) modalState.textContent = "Click video to pause";
+      } else {
+        modalPlayer.pause();
+        if (modalState) modalState.textContent = "Paused · Click video to play";
+      }
+    }
+
+    function closeVideoModal() {
+      const overlay = document.getElementById("videoOverlay");
+      const modalPlayer = document.getElementById("videoModalPlayer");
+
+      if (modalPlayer) {
+        modalPlayer.pause();
+        modalPlayer.removeAttribute("src");
+        modalPlayer.load();
+      }
+
+      if (overlay) {
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function handleVideoOverlayClick(event) {
+      const overlay = document.getElementById("videoOverlay");
+      if (event.target === overlay) {
+        closeVideoModal();
       }
     }
 
@@ -2498,6 +2892,7 @@
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        closeVideoModal();
         closeContactCard();
         closeCvModal();
       }
@@ -2532,6 +2927,9 @@
           statusDiv.innerText = "> Payload transmitted successfully. I will be in touch.";
           statusDiv.classList.add("success");
           document.getElementById("contactForm").reset();
+        } else if (response.status === 429) {
+          statusDiv.innerText = "> Submission limit reached. Please try again later.";
+          statusDiv.classList.add("error");
         } else {
           throw new Error("Transmission failed.");
         }

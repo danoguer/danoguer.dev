@@ -291,8 +291,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
-      max-width: 480px;
+      gap: 14px;
+      max-width: 520px;
+      width: 100%;
       margin: auto 0;
       transform: translateY(-200px);
     }
@@ -314,18 +315,38 @@
     .hero-subtitle {
       font-family: var(--mono);
       font-size: 13px;
+      font-weight: 600;
       color: var(--gold);
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
       margin-top: 2px;
     }
 
+    .hero-pillars {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .hero-pillars .pillar-dot {
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
     .hero-lead {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text);
-      line-height: 1.4;
-      max-width: 400px;
+      line-height: 1.45;
+      max-width: 390px;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
     }
 
@@ -334,12 +355,12 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .social-link {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -360,10 +381,119 @@
     }
 
     .social-link svg {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       fill: currentColor;
       display: block;
+    }
+
+    /* =========================================================
+       COMPACT EQUAL-SIZED CREDENTIAL BADGES (AWS SAA & 42)
+       ========================================================= */
+
+    .hero-credentials {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      width: min(100%, 360px);
+      margin-top: 2px;
+    }
+
+    .hero-badge-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      height: 34px;
+      padding: 0 9px 0 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(216, 168, 104, 0.25);
+      background: rgba(12, 12, 15, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-decoration: none;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition:
+        border-color 0.2s var(--ease),
+        background 0.2s var(--ease),
+        box-shadow 0.2s var(--ease),
+        transform 0.2s var(--ease);
+    }
+
+    .hero-badge-card:hover {
+      border-color: var(--gold);
+      background: rgba(216, 168, 104, 0.10);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 12px var(--gold-glow);
+      transform: translateY(-1px);
+    }
+
+    .hero-badge-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hero-badge-icon-box {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-aws-emblem {
+      width: 19px;
+      height: 21px;
+      display: block;
+    }
+
+    .hero-42-emblem {
+      width: 18px;
+      height: 13px;
+      display: block;
+    }
+
+    .hero-badge-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.15;
+    }
+
+    .hero-badge-eyebrow {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-badge-title {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-badge-arrow {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--gold);
+      opacity: 0.7;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+    }
+
+    .hero-badge-card:hover .hero-badge-arrow {
+      opacity: 1;
+      transform: translate(1px, -1px);
     }
 
     .hero-nav {
@@ -371,10 +501,10 @@
       flex-direction: column;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
+      gap: 11px;
+      margin-top: 4px;
       position: relative;
-      top: 300px;
+      top: 235px;
     }
 
     .hero-nav a,
@@ -442,12 +572,12 @@
       width: min(100%, 980px);
       display: flex;
       flex-direction: row;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      gap: clamp(10px, 2.2vw, 24px);
+      gap: 10px clamp(12px, 2.2vw, 22px);
       scroll-margin-top: calc(var(--header-height) + 16px);
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
       margin-bottom: -10px;
@@ -456,18 +586,35 @@
     .meta-item {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       white-space: nowrap;
-      flex-shrink: 0;
       font-family: var(--mono);
-      font-size: clamp(11px, 1.15vw, 13px);
+      font-size: clamp(11px, 1.1vw, 12.5px);
       color: var(--text);
       letter-spacing: 0.04em;
     }
 
-    .meta-item b {
+    .meta-location {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(216, 168, 104, 0.25);
+      background: rgba(15, 15, 18, 0.72);
+      color: var(--text);
+      font-size: clamp(10.5px, 1.05vw, 12px);
+    }
+
+    .meta-location-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 6px var(--gold);
+      flex-shrink: 0;
+    }
+
+    .meta-location-sep {
       color: var(--gold);
-      font-weight: 600;
+      opacity: 0.55;
     }
 
     .meta-divider {
@@ -538,220 +685,6 @@
     .section-header-link:hover {
       color: var(--gold-hover);
       transform: translateX(4px);
-    }
-
-    /* =========================================================
-       ABOUT
-       ========================================================= */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 36px;
-      align-items: stretch;
-      position: relative;
-      z-index: 2;
-    }
-
-    .about-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      justify-content: space-between;
-    }
-
-    .about-pillar {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-
-    .about-pillar-index {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--gold);
-      font-weight: 600;
-      padding-top: 1px;
-    }
-
-    .about-pillar-content {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .about-pillar-title {
-      font-family: var(--tech);
-      font-size: 16px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-    }
-
-    .about-pillar-subtitle {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-
-    .about-pillar p {
-      color: var(--text-dim);
-      font-size: 13.5px;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    .about-more {
-      margin-top: 4px;
-      padding-left: 42px;
-    }
-
-    .about-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--gold);
-      font-family: var(--mono);
-      font-size: 12.5px;
-      text-decoration: none;
-      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
-    }
-
-    .about-link:hover {
-      color: var(--gold-hover);
-      transform: translateX(4px);
-    }
-
-    .cert-block {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 20px;
-      padding-left: 42px;
-    }
-
-    .cert-embed {
-      flex-shrink: 0;
-      width: 150px;
-      height: 270px;
-      line-height: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      background: transparent;
-      box-shadow:
-        0 0 0 1px rgba(216, 168, 104, 0.28),
-        0 10px 30px rgba(0, 0, 0, 0.45),
-        0 0 24px var(--gold-soft);
-      transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
-    }
-
-    .cert-embed:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        0 0 0 1px rgba(216, 168, 104, 0.55),
-        0 12px 34px rgba(0, 0, 0, 0.5),
-        0 0 28px var(--gold-glow);
-    }
-
-    .cert-embed > div,
-    .cert-embed iframe {
-      display: block;
-      width: 150px;
-      height: 270px;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      max-width: 100%;
-    }
-
-    .cert-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-width: 260px;
-    }
-
-    .cert-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--gold);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .cert-name {
-      font-family: var(--tech);
-      font-size: 16px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.25;
-    }
-
-    .cert-meta .cert-link {
-      align-self: flex-start;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--gold);
-    }
-
-    .about-panel {
-      display: flex;
-      background: var(--bg-raised);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
-      position: relative;
-    }
-
-    .about-photo-wrapper {
-      width: 100%;
-      height: 100%;
-      min-height: 280px;
-      position: relative;
-    }
-
-    .about-photo-wrapper::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 30%, rgba(216, 168, 104, 0.12) 0%, rgba(7, 7, 8, 0.6) 85%);
-      mix-blend-mode: multiply;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .about-photo-wrapper::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(216, 168, 104, 0.15), rgba(7, 7, 8, 0.4));
-      mix-blend-mode: overlay;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .about-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      filter: grayscale(40%) contrast(1.12) brightness(0.92) sepia(15%);
-      transition: filter 0.3s var(--ease), transform 0.3s var(--ease);
-      position: relative;
-      z-index: 1;
-    }
-
-    .about-panel:hover .about-photo {
-      transform: scale(1.02);
-      filter: grayscale(10%) contrast(1.15) brightness(0.98) sepia(5%);
     }
 
     /* =========================================================
@@ -1203,6 +1136,23 @@
       font-weight: 500;
     }
 
+    .decision em {
+      color: var(--gold);
+      font-style: normal;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .decision code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid var(--line-light);
+    }
+
     .project-footer {
       display: flex;
       justify-content: space-between;
@@ -1381,6 +1331,220 @@
       align-items: center;
       gap: 16px;
       padding-top: 8px;
+    }
+
+    /* =========================================================
+       ABOUT
+       ========================================================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    .about-pillar {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .about-pillar-index {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 600;
+      padding-top: 1px;
+    }
+
+    .about-pillar-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .about-pillar-title {
+      font-family: var(--tech);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .about-pillar-subtitle {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .about-pillar p {
+      color: var(--text-dim);
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .about-more {
+      margin-top: 4px;
+      padding-left: 42px;
+    }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .about-link:hover {
+      color: var(--gold-hover);
+      transform: translateX(4px);
+    }
+
+    .cert-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      padding-left: 42px;
+    }
+
+    .cert-embed {
+      flex-shrink: 0;
+      width: 150px;
+      height: 270px;
+      line-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: transparent;
+      box-shadow:
+        0 0 0 1px rgba(216, 168, 104, 0.28),
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        0 0 24px var(--gold-soft);
+      transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+
+    .cert-embed:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 1px rgba(216, 168, 104, 0.55),
+        0 12px 34px rgba(0, 0, 0, 0.5),
+        0 0 28px var(--gold-glow);
+    }
+
+    .cert-embed > div,
+    .cert-embed iframe {
+      display: block;
+      width: 150px;
+      height: 270px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      max-width: 100%;
+    }
+
+    .cert-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 260px;
+    }
+
+    .cert-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .cert-name {
+      font-family: var(--tech);
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .cert-meta .cert-link {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .about-panel {
+      display: flex;
+      background: var(--bg-raised);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .about-photo-wrapper {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .about-photo-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(216, 168, 104, 0.12) 0%, rgba(7, 7, 8, 0.6) 85%);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .about-photo-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(216, 168, 104, 0.15), rgba(7, 7, 8, 0.4));
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .about-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      filter: grayscale(40%) contrast(1.12) brightness(0.92) sepia(15%);
+      transition: filter 0.3s var(--ease), transform 0.3s var(--ease);
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-panel:hover .about-photo {
+      transform: scale(1.02);
+      filter: grayscale(10%) contrast(1.15) brightness(0.98) sepia(5%);
     }
 
     /* =========================================================
@@ -1739,25 +1903,70 @@
 
       .hero-content {
         transform: translateY(-90px);
-        gap: 16px;
+        gap: 11px;
       }
 
       .hero h1 {
         font-size: 32px;
       }
 
+      .hero-subtitle {
+        font-size: 11.5px;
+        letter-spacing: 0.13em;
+      }
+
+      .hero-pillars {
+        font-size: 9.5px;
+        gap: 6px;
+      }
+
       .hero-lead {
-        font-size: 12.5px;
-        max-width: 330px;
+        font-size: 12px;
+        max-width: 320px;
+      }
+
+      .hero-credentials {
+        width: min(100%, 316px);
+        gap: 6px;
+      }
+
+      .hero-badge-card {
+        height: 32px;
+        padding: 0 7px 0 6px;
+        gap: 4px;
+      }
+
+      .hero-badge-icon-box {
+        width: 16px;
+        height: 16px;
+      }
+
+      .hero-aws-emblem {
+        width: 15px;
+        height: 17px;
+      }
+
+      .hero-42-emblem {
+        width: 15px;
+        height: 11px;
+      }
+
+      .hero-badge-eyebrow {
+        font-size: 7px;
+      }
+
+      .hero-badge-title {
+        font-size: 9.5px;
       }
 
       .hero-nav {
-        gap: 12px;
-        top: 180px;
+        gap: 11px;
+        top: 138px;
       }
 
       .system-meta {
-        gap: 16px;
+        gap: 8px 14px;
+        padding-top: 14px;
       }
 
       .hero-nav a,
@@ -1862,17 +2071,21 @@
         font-size: 28px;
       }
 
+      .hero-credentials {
+        width: min(100%, 300px);
+      }
+
       .hero-nav a,
       .hero-nav button {
         font-size: 10.5px;
       }
 
       .hero-nav {
-        top: 150px;
+        top: 112px;
       }
 
-      .system-meta {
-        gap: 16px;
+      .system-meta .meta-divider {
+        display: none;
       }
 
       .project-inner {
@@ -1950,7 +2163,15 @@
         </h1>
 
         <div class="hero-subtitle">
-          CLOUD · DEVOPS · SYSTEMS
+          Cloud &amp; DevOps Engineer
+        </div>
+
+        <div class="hero-pillars" aria-label="Core engineering focus">
+          <span>Security</span>
+          <span class="pillar-dot">·</span>
+          <span>Observability</span>
+          <span class="pillar-dot">·</span>
+          <span>Automation</span>
         </div>
 
         <p class="hero-lead">
@@ -1994,6 +2215,58 @@
           </a>
         </div>
 
+        <!-- COMPACT EQUAL-SIZED CREDENTIAL BADGES -->
+        <div class="hero-credentials">
+          <a
+            href="https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url"
+            target="_blank"
+            rel="noopener"
+            class="hero-badge-card"
+            aria-label="Verify AWS Certified Solutions Architect – Associate badge on Credly"
+          >
+            <span class="hero-badge-main">
+              <span class="hero-badge-icon-box" aria-hidden="true">
+                <svg class="hero-aws-emblem" viewBox="0 0 36 40" fill="none">
+                  <path d="M18 1.5L33.5 10.2V26.2L18 38.5L2.5 26.2V10.2L18 1.5Z" fill="#141418" stroke="#d8a868" stroke-width="1.8"/>
+                  <text x="18" y="17.5" text-anchor="middle" fill="#f3f2ee" font-family="IBM Plex Mono, monospace" font-size="7.6" font-weight="700" letter-spacing="0.4">AWS</text>
+                  <path d="M10.5 20.6C14.8 23.1 21.2 23.1 25.3 20.6" stroke="#d8a868" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M23.7 19.6L26 20.4L24.8 22.5" stroke="#d8a868" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="18" y="29.5" text-anchor="middle" fill="#d8a868" font-family="IBM Plex Mono, monospace" font-size="6" font-weight="600" letter-spacing="0.6">SAA</text>
+                </svg>
+              </span>
+
+              <span class="hero-badge-copy">
+                <span class="hero-badge-eyebrow">AWS Certified</span>
+                <span class="hero-badge-title">Solutions Architect</span>
+              </span>
+            </span>
+            <span class="hero-badge-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href="https://www.42network.org/"
+            target="_blank"
+            rel="noopener"
+            class="hero-badge-card"
+            aria-label="42 Network — Systems and Unix Core"
+          >
+            <span class="hero-badge-main">
+              <span class="hero-badge-icon-box" aria-hidden="true">
+                <svg class="hero-42-emblem" viewBox="0 0 36 26" fill="none">
+                  <path d="M14.5 2L3 14.5V18.5H13.5V24H18V18.5H20.5V14.5H18V2H14.5ZM13.5 14.5H8.2L13.5 8.7V14.5Z" fill="#f3f2ee"/>
+                  <path d="M22.5 7.5C22.5 4.4 25 2 28.3 2C31.7 2 34 4.3 34 7.3C34 9.7 32.6 11.4 29.7 13.7L26.8 16H34.2V20H22.2V16.6L27.2 12.4C29.1 10.8 29.8 9.6 29.8 8C29.8 6.6 28.9 5.7 27.6 5.7C26.3 5.7 25.4 6.6 25.4 8.1H22.5V7.5Z" fill="#d8a868"/>
+                </svg>
+              </span>
+
+              <span class="hero-badge-copy">
+                <span class="hero-badge-eyebrow">42 School</span>
+                <span class="hero-badge-title">Systems &amp; Unix</span>
+              </span>
+            </span>
+            <span class="hero-badge-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
         <div class="hero-nav">
           <a href="#systems">
             Selected Systems
@@ -2002,6 +2275,11 @@
 
           <a href="#site">
             This Site
+            <span>↓</span>
+          </a>
+
+          <a href="#about">
+            Background
             <span>↓</span>
           </a>
 
@@ -2022,112 +2300,16 @@
 
       <!-- HERO META -->
       <div class="system-meta" id="system-meta">
-        <span class="meta-item">42 School</span>
+        <span class="meta-item">AWS · Terraform · Go · Linux · Docker</span>
         <span class="meta-divider">◆</span>
-        <span class="meta-item"><b><a class="cert-link" href="https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url" target="_blank" rel="noopener">AWS SAA-C03</a></b></span>
-        <span class="meta-divider">◆</span>
-        <span class="meta-item">Go · Linux · Terraform</span>
-        <span class="meta-divider">◆</span>
-        <span class="meta-item">ES / EU</span>
+        <span class="meta-item meta-location">
+          <span class="meta-location-dot" aria-hidden="true"></span>
+          Madrid <span class="meta-location-sep">·</span> Bilbao <span class="meta-location-sep">·</span> Remote
+        </span>
       </div>
     </section>
 
     <div class="wrap">
-
-      <!-- ===================================================
-            BACKGROUND
-            ================================================= -->
-
-      <section id="about" class="section">
-        <div class="section-header">
-          <div class="section-title">
-            // Background
-          </div>
-          <div class="section-counter">
-            [ competition → foundations → infra ]
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-copy">
-
-            <!-- Pillar 01: Competition -->
-            <div class="about-pillar">
-              <span class="about-pillar-index">01</span>
-              <div class="about-pillar-content">
-                <div class="about-pillar-title">Competition</div>
-                <div class="about-pillar-subtitle">League of Legends · Poker</div>
-                <p>
-                  Years competing at a high level taught me to make decisions under pressure, incomplete information, and constant uncertainty. That mindset still shapes how I approach complex problems today.
-                </p>
-              </div>
-            </div>
-
-            <!-- Pillar 02: 42 School -->
-            <div class="about-pillar">
-              <span class="about-pillar-index">02</span>
-              <div class="about-pillar-content">
-                <div class="about-pillar-title">42 School</div>
-                <div class="about-pillar-subtitle">Systems · Low-Level Foundations</div>
-                <p>
-                  42 gave me the technical foundations to understand what happens beneath the abstractions — from memory and processes to concurrency, networking, and Unix systems.
-                </p>
-              </div>
-            </div>
-
-            <!-- Pillar 03: Today -->
-            <div class="about-pillar">
-              <span class="about-pillar-index">03</span>
-              <div class="about-pillar-content">
-                <div class="about-pillar-title">Today</div>
-                <div class="about-pillar-subtitle">Cloud · DevOps · Infrastructure</div>
-                <p>
-                  Today I apply both perspectives to cloud and infrastructure engineering: building systems that are automated, reproducible, observable, and designed to remain predictable when things go wrong.
-                </p>
-              </div>
-            </div>
-
-            <!-- Verified credential (Credly embed) -->
-            <div class="cert-block">
-              <div class="cert-embed">
-                <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="2edf2018-f4a1-4cdf-b56a-16af14dbb0e6" data-share-badge-host="https://www.credly.com"></div>
-                <script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
-              </div>
-
-              <div class="cert-meta">
-                <div class="cert-label">Verified credential</div>
-                <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
-                <a
-                  class="cert-link"
-                  href="https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Verify on Credly ↗
-                </a>
-              </div>
-            </div>
-
-            <div class="about-more">
-              <a href="about.html" class="about-link">
-                read the full story →
-              </a>
-            </div>
-
-          </div>
-
-          <!-- Photo Panel -->
-          <div class="about-panel">
-            <div class="about-photo-wrapper">
-              <img
-                src="images/profile.jpg"
-                alt="Daniel Nogueras Del Río"
-                class="about-photo"
-              >
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- ===================================================
             SELECTED SYSTEMS (SENTINEL & ELEMENTAL ARENA)
@@ -2162,17 +2344,17 @@
                     Sentinel
                   </h2>
                   <div class="project-role">
-                    AI-Driven SRE Context Engine &amp; Daemon
+                    Security-First AI SRE Daemon &amp; Context Engine
                   </div>
 
                   <div class="project-stack-large">
                     <span class="stack-tag">Go</span>
                     <span class="stack-tag">Linux</span>
                     <span class="stack-tag">Gemini API</span>
-                    <span class="stack-tag">Prometheus</span>
-                    <span class="stack-tag">Grafana</span>
+                    <span class="stack-tag">Secret Redaction</span>
+                    <span class="stack-tag">AWS IAM</span>
                     <span class="stack-tag">Docker</span>
-                    <span class="stack-tag">GitHub Actions</span>
+                    <span class="stack-tag">Prometheus</span>
                   </div>
 
                   <!-- Framed Sentinel CLI Demo (Click to Pause/Play, Expand Button for Lightbox) -->
@@ -2222,10 +2404,11 @@
                     What it is
                   </div>
                   <p class="project-description">
-                    A native Go daemon designed to collect live
-                    Linux system context and transform it into
-                    structured evidence for AI-assisted SRE
-                    diagnostics.
+                    A security-first Go daemon and CLI for AI-assisted SRE
+                    diagnostics. It aggregates live Linux and container
+                    telemetry, redacts known secret patterns locally, and
+                    sends a bounded ~17 KB evidence payload to Gemini for
+                    evidence-grounded root-cause analysis.
                   </p>
                 </div>
 
@@ -2234,11 +2417,11 @@
                     The problem
                   </div>
                   <p>
-                    LLMs can reason about infrastructure, but they
-                    cannot reason accurately about a system they
-                    cannot observe. Sentinel puts telemetry,
-                    processes, logs and runtime state before
-                    inference.
+                    Piping raw production logs and container configs into
+                    external LLMs risks leaking credentials and internal
+                    topology—while dumping unfiltered logs blows up latency and
+                    token budgets. Incident response needs fast, sanitized,
+                    high-signal system state before inference.
                   </p>
                 </div>
 
@@ -2248,14 +2431,14 @@
                   </div>
                   <div class="pipeline-container">
                     <div class="pipeline-bar">
-                      <button type="button" class="pipeline-step active" onclick="setPipelineStage('sentinel', 0)">01 Telemetry</button>
-                      <button type="button" class="pipeline-step" onclick="setPipelineStage('sentinel', 1)">02 Daemon</button>
-                      <button type="button" class="pipeline-step" onclick="setPipelineStage('sentinel', 2)">03 Gemini</button>
+                      <button type="button" class="pipeline-step active" onclick="setPipelineStage('sentinel', 0)">01 Collect</button>
+                      <button type="button" class="pipeline-step" onclick="setPipelineStage('sentinel', 1)">02 Sanitize</button>
+                      <button type="button" class="pipeline-step" onclick="setPipelineStage('sentinel', 2)">03 Inference</button>
                       <button type="button" class="pipeline-step" onclick="setPipelineStage('sentinel', 3)">04 Action</button>
                     </div>
                     <div class="pipeline-desc" id="sentinel-pipeline-desc">
-                      <strong>01 · Host Telemetry</strong>
-                      Continuous scraping of Linux kernel metrics via Prometheus and structured system logs from journald as an immutable evidence layer.
+                      <strong>01 · Bounded 7-Signal Collector (~17 KB)</strong>
+                      Aggregates <code>ps -a</code>, container <code>inspect</code>, cgroup metrics, tail logs, host load, RAM footprint, and working directory in ~1.9 s—detecting failure states like OOM kills (<code>exitCode 137</code>).
                     </div>
                   </div>
                 </div>
@@ -2268,18 +2451,27 @@
                     <div class="decision">
                       <span class="decision-mark">+</span>
                       <div>
-                        <strong>UNIX socket communication.</strong>
-                        Keeps the CLI lightweight while the daemon
-                        maintains the live system context.
+                        <strong>Pre-egress secret redaction &amp; privilege separation.</strong>
+                        Isolates host collection inside a local Go daemon over a
+                        UNIX socket and redacts API keys, tokens, and sensitive
+                        env vars in-memory before routing inference via AWS IAM
+                        Role credentials.
+                        <em>Trade-off:</em> strict pattern redaction minimizes
+                        secret exposure at the cost of occasionally masking
+                        benign diagnostic strings.
                       </div>
                     </div>
 
                     <div class="decision">
                       <span class="decision-mark">+</span>
                       <div>
-                        <strong>Evidence-first inference.</strong>
-                        Context is sanitized, structured and bounded
-                        before being sent to the model.
+                        <strong>Bounded ~17 KB context (~3.7–4.5 s typical RCA).</strong>
+                        Caps collection at 7 targeted host and container signals
+                        (~1.9 s) rather than streaming full log archives—verified
+                        diagnosing a deliberate 256 MiB OOM kill in ~3.7 s.
+                        <em>Trade-off:</em> keeps token spend and local overhead
+                        predictable during incidents instead of supporting deep
+                        historical log search.
                       </div>
                     </div>
                   </div>
@@ -2287,7 +2479,7 @@
 
                 <div class="project-footer">
                   <span class="project-type">
-                    Systems / AI / SRE
+                    Systems / DevSecOps / AIOps
                   </span>
                   <a
                     href="https://github.com/danoguer/sentinel"
@@ -2605,6 +2797,101 @@
       </section>
 
       <!-- ===================================================
+            BACKGROUND / ABOUT
+            ================================================= -->
+
+      <section id="about" class="section">
+        <div class="section-header">
+          <div class="section-title">
+            // Background
+          </div>
+          <div class="section-counter">
+            [ competition → foundations → infra ]
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy">
+
+            <!-- Pillar 01: Competition -->
+            <div class="about-pillar">
+              <span class="about-pillar-index">01</span>
+              <div class="about-pillar-content">
+                <div class="about-pillar-title">Competition</div>
+                <div class="about-pillar-subtitle">League of Legends · Poker</div>
+                <p>
+                  Years competing at a high level taught me to make decisions under pressure, incomplete information, and constant uncertainty. That mindset still shapes how I approach complex problems today.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pillar 02: 42 School -->
+            <div class="about-pillar">
+              <span class="about-pillar-index">02</span>
+              <div class="about-pillar-content">
+                <div class="about-pillar-title">42 School</div>
+                <div class="about-pillar-subtitle">Systems · Low-Level Foundations</div>
+                <p>
+                  42 gave me the technical foundations to understand what happens beneath the abstractions — from memory and processes to concurrency, networking, and Unix systems.
+                </p>
+              </div>
+            </div>
+
+            <!-- Pillar 03: Today -->
+            <div class="about-pillar">
+              <span class="about-pillar-index">03</span>
+              <div class="about-pillar-content">
+                <div class="about-pillar-title">Today</div>
+                <div class="about-pillar-subtitle">Cloud · DevOps · Infrastructure</div>
+                <p>
+                  Today I apply both perspectives to cloud and infrastructure engineering: building systems that are automated, reproducible, observable, and designed to remain predictable when things go wrong.
+                </p>
+              </div>
+            </div>
+
+            <!-- Verified credential (Credly embed) -->
+            <div class="cert-block">
+              <div class="cert-embed">
+                <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="2edf2018-f4a1-4cdf-b56a-16af14dbb0e6" data-share-badge-host="https://www.credly.com"></div>
+                <script type="text/javascript" async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
+              </div>
+
+              <div class="cert-meta">
+                <div class="cert-label">Verified credential</div>
+                <div class="cert-name">AWS Certified Solutions Architect – Associate</div>
+                <a
+                  class="cert-link"
+                  href="https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Verify on Credly ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="about-more">
+              <a href="about.html" class="about-link">
+                read the full story →
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Photo Panel -->
+          <div class="about-panel">
+            <div class="about-photo-wrapper">
+              <img
+                src="images/profile.jpg"
+                alt="Daniel Nogueras Del Río"
+                class="about-photo"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================
             FOOTER
             ========================================================= -->
 
@@ -2765,10 +3052,10 @@
   <script>
     const pipelineData = {
       sentinel: [
-        { title: "01 · Host Telemetry", desc: "Continuous scraping of Linux kernel metrics via Prometheus and structured system logs from journald as an immutable evidence layer." },
-        { title: "02 · Daemon Context", desc: "Native Go runtime detects anomalies and packages live memory, process tree, and socket telemetry into structured diagnostic states." },
-        { title: "03 · Gemini Inference", desc: "Structured system context is dispatched to the Gemini API with strict operational constraints against speculative output." },
-        { title: "04 · Actionable RCA", desc: "Generates clear root-cause hypotheses accompanied by actionable remediation commands and verified runbooks." }
+        { title: "01 · Bounded 7-Signal Collector (~17 KB)", desc: "Aggregates <code>ps -a</code>, container <code>inspect</code>, cgroup metrics, tail logs, host load, RAM footprint, and working directory in ~1.9 s—detecting failure states like OOM kills (<code>exitCode 137</code>)." },
+        { title: "02 · In-Memory Secret Redaction", desc: "Scans and masks known secret patterns—API keys, tokens, credentials, and sensitive env vars—inside the Go daemon before any payload leaves the host." },
+        { title: "03 · Authenticated Gemini RCA", desc: "CLI talks to the local daemon over a UNIX socket, while outbound inference routes via AWS IAM Role credentials to Gemini Flash (~1.8–2.6 s model latency)." },
+        { title: "04 · Evidence-Grounded Runbooks", desc: "Correlates exit codes with container memory limits and host pressure to return root-cause hypotheses and copy-ready remediation commands." }
       ],
       elemental: [
         { title: "01 · Nginx TLS Ingress", desc: "Terminates HTTPS (TLS 1.2/1.3) and routes HTTP API calls, Socket.IO WebSockets, and internal monitoring dashboards through a single entry point." },

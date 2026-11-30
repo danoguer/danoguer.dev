@@ -10,6 +10,7 @@ locals {
     "jpeg" = "image/jpeg"
     "svg"  = "image/svg+xml"
     "pdf"  = "application/pdf"
+    "mp4"  = "video/mp4"
   }
 }
 
@@ -61,6 +62,16 @@ resource "aws_s3_object" "doc_files" {
   source       = "${path.module}/../../src/docs/${each.value}"
   content_type = "application/pdf"
   etag         = filemd5("${path.module}/../../src/docs/${each.value}")
+}
+
+resource "aws_s3_object" "video_files" {
+  for_each = fileset("${path.module}/../../src/videos", "**/*.mp4")
+
+  bucket       = aws_s3_bucket.mybucket.id
+  key          = "videos/${each.value}"
+  source       = "${path.module}/../../src/videos/${each.value}"
+  content_type = "video/mp4"
+  etag         = filemd5("${path.module}/../../src/videos/${each.value}")
 }
 
 data "aws_iam_policy_document" "mys3policy" {
@@ -147,9 +158,10 @@ resource "aws_cloudfront_distribution" "cdn" {
 
 resource "terraform_data" "cloudfront_invalidation" {
   triggers_replace = [
-    join(",", [for obj in aws_s3_object.html_files : obj.etag]),
-    join(",", [for obj in aws_s3_object.image_files : obj.etag]),
-    join(",", [for obj in aws_s3_object.doc_files : obj.etag])
+    join(",", [for f in fileset("${path.module}/../../src", "*.html") : filemd5("${path.module}/../../src/${f}")]),
+    join(",", [for f in fileset("${path.module}/../../src/images", "**/*.{png,jpg,jpeg,svg}") : filemd5("${path.module}/../../src/images/${f}")]),
+    join(",", [for f in fileset("${path.module}/../../src/docs", "**/*.pdf") : filemd5("${path.module}/../../src/docs/${f}")]),
+    join(",", [for f in fileset("${path.module}/../../src/videos", "**/*.mp4") : filemd5("${path.module}/../../src/videos/${f}")])
   ]
 
   provisioner "local-exec" {
@@ -160,6 +172,7 @@ resource "terraform_data" "cloudfront_invalidation" {
     aws_s3_object.html_files,
     aws_s3_object.image_files,
     aws_s3_object.doc_files,
+    aws_s3_object.video_files,
     aws_cloudfront_distribution.cdn
   ]
 }

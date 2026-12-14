@@ -7,8 +7,9 @@
   <title>About — Daniel Nogueras Del Río</title>
   <meta
     name="description"
-    content="My journey through professional competition, low-level systems at 42 School, and Cloud Infrastructure."
+    content="My journey through professional competition, low-level systems at 42 School, and Cloud & DevSecOps engineering."
   >
+  <link rel="canonical" href="https://danoguer.me/about.html">
 
   <!-- Open Graph / WhatsApp / Telegram / LinkedIn / Facebook -->
   <meta property="og:type" content="website">
@@ -17,7 +18,7 @@
   <meta property="og:title" content="About — Daniel Nogueras Del Río">
   <meta
     property="og:description"
-    content="My journey through professional competition, low-level systems at 42 School, and Cloud Infrastructure."
+    content="My journey through professional competition, low-level systems at 42 School, and Cloud & DevSecOps engineering."
   >
   <meta property="og:image" content="https://danoguer.me/images/og-image.png">
   <meta property="og:image:secure_url" content="https://danoguer.me/images/og-image.png">
@@ -32,7 +33,7 @@
   <meta name="twitter:title" content="About — Daniel Nogueras Del Río">
   <meta
     name="twitter:description"
-    content="My journey through professional competition, low-level systems at 42 School, and Cloud Infrastructure."
+    content="My journey through professional competition, low-level systems at 42 School, and Cloud & DevSecOps engineering."
   >
   <meta name="twitter:image" content="https://danoguer.me/images/og-image.png">
 
@@ -40,16 +41,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   >
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
   <style>
     /* =========================================================
-       DESIGN SYSTEM
+       DESIGN SYSTEM (WARM BRONZE & GOLD THEME)
        ========================================================= */
 
     :root {
@@ -62,8 +62,8 @@
       --line-hairline: rgba(255, 255, 255, 0.035);
 
       --text: #f3f2ee;
-      --text-dim: #96928b;
-      --text-muted: #5e5a54;
+      --text-dim: #a8a49c;
+      --text-muted: #7c776f;
 
       --gold: #d8a868;
       --gold-hover: #edd19c;
@@ -75,7 +75,6 @@
 
       --mono: "IBM Plex Mono", monospace;
       --tech: "Space Grotesk", sans-serif;
-      --tech-display: "JetBrains Mono", monospace;
       --sans: "Inter", sans-serif;
 
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,10 +82,6 @@
       --header-height: 56px;
       --content-width: 1240px;
     }
-
-    /* =========================================================
-       RESET & BASE
-       ========================================================= */
 
     * {
       box-sizing: border-box;
@@ -115,9 +110,10 @@
       font: inherit;
     }
 
-    /* =========================================================
-       GLOBAL LAYOUT
-       ========================================================= */
+    :focus-visible {
+      outline: 1.5px solid var(--gold);
+      outline-offset: 2px;
+    }
 
     .wrap {
       width: min(100%, var(--content-width));
@@ -138,6 +134,23 @@
       z-index: 0;
     }
 
+    section {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: calc(var(--header-height) + 12px);
+      overflow: hidden;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(216, 168, 104, 0.03), transparent);
+      z-index: 0;
+    }
+
     /* =========================================================
        HEADER
        ========================================================= */
@@ -147,7 +160,7 @@
       top: 0;
       z-index: 1000;
       height: var(--header-height);
-      background: rgba(7, 7, 8, 0.40);
+      background: rgba(7, 7, 8, 0.55);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
@@ -158,7 +171,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     header .wrap::before {
@@ -167,36 +180,44 @@
 
     nav {
       display: flex;
-      gap: 24px;
+      align-items: center;
+      gap: 22px;
       font-family: var(--mono);
       font-size: 13px;
       color: var(--text-dim);
     }
 
-    nav a {
+    nav a,
+    nav button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
       text-decoration: none;
       transition: color 0.2s var(--ease);
       cursor: pointer;
+      white-space: nowrap;
     }
 
     nav a:hover,
-    nav a.active {
+    nav a.active,
+    nav button:hover {
       color: var(--gold);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       margin-left: auto;
+      flex-shrink: 0;
     }
 
-    /* CV BUTTON HEADER */
     .cv-btn-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 12px;
+      gap: 6px;
+      padding: 4px 11px;
       border: 1px solid rgba(216, 168, 104, 0.3);
       border-radius: 999px;
       background: rgba(15, 15, 18, 0.9);
@@ -206,6 +227,7 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s var(--ease);
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
     }
@@ -230,25 +252,38 @@
       opacity: 0.9;
     }
 
-    .status-pill {
-      display: flex;
+    .lang-switch {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 3px 10px;
-      border: 1px solid rgba(216, 168, 104, 0.35);
+      padding: 2px;
+      border: 1px solid rgba(216, 168, 104, 0.32);
       border-radius: 999px;
-      background: var(--gold-glow);
-      color: var(--gold);
+      background: rgba(15, 15, 18, 0.9);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
     }
 
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
+    .lang-opt {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.3;
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .lang-opt:hover {
+      color: var(--text);
+    }
+
+    .lang-opt.active {
+      background: var(--gold-glow);
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(216, 168, 104, 0.4);
     }
 
     /* =========================================================
@@ -256,65 +291,34 @@
        ========================================================= */
 
     .page-hero {
-      min-height: 400px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 110px 0 85px 18px;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .page-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+      padding: 88px 0 76px 18px;
       background:
-        radial-gradient(
-          circle at 55% 35%,
-          rgba(216, 168, 104, 0.075),
-          transparent 55%
-        );
-    }
-
-    .page-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          90deg,
-          transparent,
-          rgba(216, 168, 104, 0.025),
-          transparent
-        );
+        radial-gradient(circle at 52% 28%, rgba(216, 168, 104, 0.075), transparent 58%);
     }
 
     .page-hero-content {
       position: relative;
       z-index: 2;
-      max-width: 900px;
+      max-width: 820px;
     }
 
     .page-kicker {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--gold);
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .page-title {
-      font-family: var(--tech-display);
-      font-size: clamp(42px, 6vw, 76px);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
+      font-family: var(--tech);
+      font-size: clamp(40px, 5.6vw, 68px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
       color: #fff;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .page-title span {
@@ -322,10 +326,48 @@
     }
 
     .page-description {
-      max-width: 700px;
+      max-width: 670px;
       color: var(--text-dim);
-      font-size: 15.5px;
-      line-height: 1.75;
+      font-size: 15px;
+      line-height: 1.68;
+    }
+
+    .page-jump-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--line-light);
+      background: rgba(15, 15, 18, 0.85);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: all 0.2s var(--ease);
+    }
+
+    .jump-pill span {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--gold);
+      color: var(--text);
+      background: var(--gold-soft);
+      transform: translateY(-1px);
     }
 
     /* =========================================================
@@ -333,60 +375,51 @@
        ========================================================= */
 
     .story-section {
-      padding: 90px 0 110px 18px;
+      padding: 84px 0 96px 18px;
+      background:
+        radial-gradient(circle at 55% 24%, rgba(216, 168, 104, 0.065), transparent 55%),
+        radial-gradient(circle at 45% 78%, rgba(216, 168, 104, 0.055), transparent 55%);
+    }
+
+    .section-header {
       position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
     }
 
-    .story-section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(
-          circle at 55% 25%,
-          rgba(216, 168, 104, 0.075),
-          transparent 55%
-        ),
-        radial-gradient(
-          circle at 45% 75%,
-          rgba(216, 168, 104, 0.065),
-          transparent 55%
-        );
+    .section-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
-    .story-section::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(
-          90deg,
-          transparent,
-          rgba(216, 168, 104, 0.025),
-          transparent
-        );
+    .section-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
     .story-container {
       position: relative;
       z-index: 2;
-      max-width: 1040px;
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 28px;
     }
 
     .story-card {
       background: var(--bg-raised);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 44px 40px;
+      padding: 38px 40px;
       position: relative;
       overflow: hidden;
+      scroll-margin-top: calc(var(--header-height) + 16px);
       transition:
         border-color 0.3s var(--ease),
         box-shadow 0.3s var(--ease),
@@ -405,9 +438,11 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--line);
-      padding-bottom: 16px;
+      padding-bottom: 14px;
     }
 
     .story-index {
@@ -430,49 +465,58 @@
       font-size: clamp(24px, 2.8vw, 32px);
       font-weight: 700;
       color: #fff;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      letter-spacing: -0.025em;
     }
 
     .story-body {
       color: var(--text-dim);
-      font-size: 15px;
-      line-height: 1.8;
+      font-size: 14.5px;
+      line-height: 1.78;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     .story-body strong {
       color: var(--text);
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    /* Verifiable credential link */
+    .story-body em {
+      color: var(--text);
+      font-style: italic;
+    }
+
     .cert-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       color: var(--gold);
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 12px;
       white-space: nowrap;
       text-decoration: none;
       border-bottom: 1px dotted rgba(216, 168, 104, 0.5);
-      transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+      margin-left: 4px;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
     }
 
     .cert-link:hover {
       color: var(--gold-hover);
       border-color: var(--gold-hover);
+      transform: translateX(2px);
     }
 
     .story-figure {
       float: right;
-      width: 370px;
-      margin: 4px 0 20px 34px;
+      width: 360px;
+      margin: 2px 0 18px 32px;
       background: var(--bg);
       border: 1px solid var(--line-light);
-      border-radius: 6px;
-      padding: 8px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 7px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       position: relative;
     }
 
@@ -481,24 +525,24 @@
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: top center;
-      border-radius: 4px;
+      border-radius: 5px;
       border: 1px solid var(--line);
       display: block;
-      filter: grayscale(30%) contrast(1.05);
+      filter: grayscale(35%) contrast(1.08) sepia(10%);
       transition: filter 0.3s var(--ease), transform 0.3s var(--ease);
     }
 
     .story-figure:hover .story-img {
-      filter: grayscale(0%) contrast(1.12);
+      filter: grayscale(5%) contrast(1.12) sepia(0%);
       transform: scale(1.01);
     }
 
     .story-caption {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       text-align: right;
-      margin-top: 8px;
+      margin-top: 7px;
       padding-right: 4px;
     }
 
@@ -507,29 +551,33 @@
       justify-content: center;
       align-items: center;
       color: var(--gold);
-      opacity: 0.35;
+      opacity: 0.4;
       font-family: var(--mono);
-      font-size: 14px;
+      font-size: 13px;
       user-select: none;
-      margin: -12px 0;
+      margin: -10px 0;
     }
 
     .closing-card {
-      background: var(--bg-raised);
-      border: 1px solid var(--line);
-      padding: 44px 40px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(216, 168, 104, 0.06), transparent 60%),
+        var(--bg-raised);
+      border: 1px solid var(--line-light);
+      padding: 38px 40px;
       border-radius: 8px;
       position: relative;
-      transition: border-color 0.3s var(--ease);
+      scroll-margin-top: calc(var(--header-height) + 16px);
+      transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
 
     .closing-card:hover {
-      border-color: rgba(216, 168, 104, 0.42);
+      border-color: rgba(216, 168, 104, 0.45);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     }
 
     .closing-quote {
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text);
       line-height: 1.75;
       margin-bottom: 20px;
@@ -537,17 +585,81 @@
 
     .closing-punchline {
       font-family: var(--mono);
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--gold);
       font-weight: 500;
-      letter-spacing: 0.02em;
+      line-height: 1.6;
       border-left: 2px solid var(--gold);
       padding-left: 16px;
     }
 
+    .closing-footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .closing-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-family: var(--mono);
+      font-size: 12px;
+      text-decoration: none;
+      transition:
+        color 0.2s var(--ease),
+        transform 0.2s var(--ease);
+    }
+
+    .project-link:hover {
+      color: var(--gold-hover);
+      transform: translateX(4px);
+    }
+
     /* =========================================================
-       CV MODAL OVERLAY
+       MODALS (CV & CONTACT)
        ========================================================= */
+
+    .contact-card-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 7, 8, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .contact-card-overlay.active {
+      display: flex;
+    }
+
+    @keyframes modalScaleUp {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
 
     .cv-modal-card {
       background: var(--bg-raised);
@@ -580,7 +692,8 @@
       font-family: var(--mono);
     }
 
-    .cv-option-btn:hover {
+    .cv-option-btn:hover,
+    .cv-option-btn.is-preferred {
       border-color: var(--gold);
       background: var(--gold-soft);
       transform: translateX(3px);
@@ -609,27 +722,6 @@
       font-size: 14px;
     }
 
-    /* =========================================================
-       CONTACT CARD OVERLAY (MODAL)
-       ========================================================= */
-
-    .contact-card-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 7, 8, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 2000;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-    }
-
-    .contact-card-overlay.active {
-      display: flex;
-    }
-
     .contact-card {
       background: var(--bg-raised);
       border: 1px solid var(--line-light);
@@ -639,17 +731,6 @@
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--gold-glow);
       position: relative;
       animation: modalScaleUp 0.3s var(--ease) forwards;
-    }
-
-    @keyframes modalScaleUp {
-      from {
-        opacity: 0;
-        transform: scale(0.95) translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
     }
 
     .contact-card-header {
@@ -727,6 +808,15 @@
       border-color: var(--gold);
     }
 
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .contact-submit {
       align-self: flex-start;
       display: inline-flex;
@@ -768,24 +858,17 @@
     footer {
       padding: 56px 0 56px 18px;
       position: relative;
-      border-top: none;
       z-index: 1;
-    }
-
-    footer .wrap::before {
-      display: none;
-    }
-
-    footer .wrap {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 28px;
     }
 
     .footer-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      width: 100%;
       gap: 32px;
       flex-wrap: wrap;
     }
@@ -804,18 +887,21 @@
       font-weight: 500;
     }
 
-    .footer-contact-prompt a {
+    .footer-contact-prompt button {
+      background: none;
+      border: none;
+      padding: 0;
       color: var(--gold);
-      text-decoration: none;
-      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      cursor: pointer;
-      font-weight: 600;
+      transition: color 0.2s var(--ease), transform 0.2s var(--ease);
     }
 
-    .footer-contact-prompt a:hover {
+    .footer-contact-prompt button:hover {
       color: var(--gold-hover);
       transform: translateX(3px);
     }
@@ -849,8 +935,12 @@
     }
 
     .footer-bottom {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
@@ -860,7 +950,7 @@
 
     @media (max-width: 900px) {
       .story-figure {
-        width: 320px;
+        width: 310px;
       }
     }
 
@@ -874,52 +964,93 @@
       }
 
       nav {
-        gap: 16px;
+        gap: 14px;
         font-size: 12px;
       }
 
       .header-actions {
-        gap: 8px;
+        gap: 6px;
       }
 
-      .page-hero {
-        padding: 110px 0 85px 18px;
+      .cv-btn-pill {
+        padding: 3px 9px;
+        font-size: 10.5px;
       }
 
-      .page-title {
-        font-size: clamp(34px, 9vw, 48px);
-      }
-
-      .story-section {
-        padding: 60px 0 70px;
+      .page-hero,
+      .story-section,
+      footer {
         padding-left: 0;
       }
 
-      .story-card {
-        padding: 28px 20px;
+      .page-hero {
+        padding-top: 64px;
+        padding-bottom: 56px;
+      }
+
+      .story-section {
+        padding-top: 60px;
+        padding-bottom: 72px;
+      }
+
+      .story-card,
+      .closing-card {
+        padding: 26px 20px;
       }
 
       .story-figure {
         float: none;
         width: 100%;
-        margin: 14px 0 18px 0;
+        margin: 12px 0 18px 0;
       }
 
       .story-caption {
         text-align: left;
       }
 
-      footer {
-        padding-left: 0;
+      .contact-row {
+        grid-template-columns: 1fr;
       }
 
       .footer-top {
         flex-direction: column;
+        align-items: flex-start;
       }
 
       .footer-links {
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header .wrap {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      nav {
+        gap: 11px;
+        font-size: 11.5px;
+      }
+
+      .cv-btn-pill {
+        padding: 3px 8px;
+        font-size: 10px;
+        gap: 4px;
+      }
+
+      .cv-btn-pill svg {
+        width: 10px;
+        height: 10px;
+      }
+
+      .lang-switch {
+        font-size: 9.5px;
+      }
+
+      .lang-opt {
+        padding: 2px 6px;
       }
     }
   </style>
@@ -932,15 +1063,14 @@
 
   <header>
     <div class="wrap">
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="projects.html">Projects</a>
-        <a href="about.html" class="active">About</a>
-        <a onclick="openContactCard()">Contact</a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="projects.html" data-i18n="nav_projects">Projects</a>
+        <a href="about.html" class="active" data-i18n="nav_about">About</a>
+        <a href="mailto:danoguer.dev@gmail.com" onclick="event.preventDefault(); openContactCard();" data-i18n="nav_contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <!-- SINGLE CLEAN CV BUTTON -->
         <button type="button" class="cv-btn-pill" onclick="openCvModal()" aria-label="Open CV options">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -951,10 +1081,9 @@
           <span>CV</span>
         </button>
 
-        <!-- OPEN TO WORK STATUS -->
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          Open to work
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-opt active" data-lang="en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-opt" data-lang="es" onclick="setLanguage('es')">ES</button>
         </div>
       </div>
     </div>
@@ -969,19 +1098,27 @@
     <section class="page-hero">
       <div class="wrap">
         <div class="page-hero-content">
-          <div class="page-kicker">
+          <div class="page-kicker" data-i18n="about_kicker">
             // Personal Journey
           </div>
 
-          <h1 class="page-title">
+          <h1 class="page-title" data-i18n="about_title">
             Built for <span>uncertainty.</span>
           </h1>
 
-          <p class="page-description">
-            From professional competition and low-level C internals to resilient cloud infrastructure.
-            Understanding the mental models that shape how I build and debug distributed systems.
+          <p class="page-description" data-i18n="about_desc">
+            From professional competition and low-level C internals to resilient cloud infrastructure. Understanding the mental models that shape how I design, secure, and debug distributed systems.
           </p>
         </div>
+
+        <nav class="page-jump-bar" aria-label="Story chapters">
+          <a href="#perspective" class="jump-pill"><span>01</span> <span style="color: inherit; font-weight: 400;" data-i18n="jump_01">Perspective</span></a>
+          <a href="#esports" class="jump-pill"><span>02</span> League of Legends</a>
+          <a href="#poker" class="jump-pill"><span>03</span> <span style="color: inherit; font-weight: 400;" data-i18n="jump_03">Poker</span></a>
+          <a href="#school42" class="jump-pill"><span>04</span> 42 School</a>
+          <a href="#cloud" class="jump-pill"><span>05</span> Cloud &amp; DevSecOps</a>
+          <a href="#today" class="jump-pill"><span>06</span> <span style="color: inherit; font-weight: 400;" data-i18n="jump_06">Today</span></a>
+        </nav>
       </div>
     </section>
 
@@ -991,32 +1128,41 @@
 
     <section class="story-section">
       <div class="wrap">
+        <div class="section-header">
+          <div class="section-title" data-i18n="sec_story">
+            // Trajectory
+          </div>
+          <div class="section-counter" data-i18n="cnt_story">
+            [ competition → foundations → infra ]
+          </div>
+        </div>
+
         <div class="story-container">
 
           <!-- 01 // PERSPECTIVE -->
-          <article class="story-card">
+          <article class="story-card" id="perspective">
             <div class="story-card-header">
-              <span class="story-index">01 / Foundation</span>
-              <span class="story-tagline">[ Mindset &amp; Execution ]</span>
+              <span class="story-index" data-i18n="s01_idx">01 / Foundation</span>
+              <span class="story-tagline" data-i18n="s01_tag">[ Mindset &amp; Execution ]</span>
             </div>
-            <h2 class="story-title">Perspective</h2>
+            <h2 class="story-title" data-i18n="s01_title">Perspective</h2>
             <div class="story-body">
-              <p>
+              <p data-i18n="s01_p1">
                 My path into engineering wasn't linear. For a decade, I competed in environments where making fast decisions under pressure was a daily requirement.
               </p>
-              <p>
+              <p data-i18n="s01_p2">
                 That mindset naturally drew me toward <strong>systems engineering</strong>: understanding how things work under the hood, finding where they break, and building them to remain predictable and resilient.
               </p>
             </div>
           </article>
 
-          <div class="story-divider">↓</div>
+          <div class="story-divider" aria-hidden="true">↓</div>
 
           <!-- 02 // LEAGUE OF LEGENDS -->
-          <article class="story-card">
+          <article class="story-card" id="esports">
             <div class="story-card-header">
-              <span class="story-index">02 / Competition</span>
-              <span class="story-tagline">[ 5 Years Professional Esports ]</span>
+              <span class="story-index" data-i18n="s02_idx">02 / Competition</span>
+              <span class="story-tagline" data-i18n="s02_tag">[ 5 Years Professional Esports ]</span>
             </div>
             <h2 class="story-title">League of Legends</h2>
 
@@ -1031,41 +1177,41 @@
             </figure>
 
             <div class="story-body">
-              <p>
+              <p data-i18n="s02_p1">
                 For five years, I competed professionally in <em>League of Legends</em> as <em>Eledion</em> across LLN (Latin America) and Superliga (Spain). It required relentless match analysis, macro strategy, and real-time execution under incomplete information.
               </p>
-              <p>
+              <p data-i18n="s02_p2">
                 Competing at the top level taught me to evaluate <strong>decision quality over short-term variance</strong>, while sharpening concise communication under high pressure. It laid the foundation for dissecting complex failure modes with structured, root-cause analysis.
               </p>
             </div>
           </article>
 
-          <div class="story-divider">↓</div>
+          <div class="story-divider" aria-hidden="true">↓</div>
 
           <!-- 03 // PROFESSIONAL POKER -->
-          <article class="story-card">
+          <article class="story-card" id="poker">
             <div class="story-card-header">
-              <span class="story-index">03 / Risk Assessment</span>
-              <span class="story-tagline">[ Quantitative Probability ]</span>
+              <span class="story-index" data-i18n="s03_idx">03 / Risk Assessment</span>
+              <span class="story-tagline" data-i18n="s03_tag">[ Quantitative Probability ]</span>
             </div>
-            <h2 class="story-title">Professional Poker</h2>
+            <h2 class="story-title" data-i18n="s03_title">Professional Poker</h2>
             <div class="story-body">
-              <p>
+              <p data-i18n="s03_p1">
                 Poker brought a different kind of competition: solo, probability-driven, and centered on strict risk management under incomplete data.
               </p>
-              <p>
+              <p data-i18n="s03_p2">
                 It reinforced a core principle that directly translates to distributed infrastructure: <strong>a good decision doesn't always yield a good short-term outcome, and a bad outcome doesn't mean the original architecture was wrong.</strong>
               </p>
             </div>
           </article>
 
-          <div class="story-divider">↓</div>
+          <div class="story-divider" aria-hidden="true">↓</div>
 
           <!-- 04 // 42 SCHOOL -->
-          <article class="story-card">
+          <article class="story-card" id="school42">
             <div class="story-card-header">
-              <span class="story-index">04 / Low-Level Core</span>
-              <span class="story-tagline">[ Peer-to-Peer Systems Immersion ]</span>
+              <span class="story-index" data-i18n="s04_idx">04 / Low-Level Core</span>
+              <span class="story-tagline" data-i18n="s04_tag">[ Peer-to-Peer Systems Immersion ]</span>
             </div>
             <h2 class="story-title">42 School</h2>
 
@@ -1080,33 +1226,33 @@
             </figure>
 
             <div class="story-body">
-              <p>
-                I entered <strong>42 School</strong> through <em>the Piscine</em>—a 26-day immersion bootcamp with zero lectures or manuals, spending 14-hour days debugging C scripts and peer-evaluating code strictly in POSIX terminal environments.
+              <p data-i18n="s04_p1">
+                I entered <strong>42 School</strong> through <em>the Piscine</em>—a 26-day immersion bootcamp with zero lectures or manuals, spending 14-hour days debugging C code and peer-evaluating solutions strictly in POSIX terminal environments.
               </p>
-              <p>
+              <p data-i18n="s04_p2">
                 Moving into the main curriculum meant working directly with foundational low-level primitives: <strong>processes, heap memory allocation, signals, thread concurrency, POSIX sockets, and protocol handling</strong>. It built a hands-on mental model of how operating systems and networks behave when things fail.
               </p>
             </div>
           </article>
 
-          <div class="story-divider">↓</div>
+          <div class="story-divider" aria-hidden="true">↓</div>
 
           <!-- 05 // DEVOPS & CLOUD -->
-          <article class="story-card">
+          <article class="story-card" id="cloud">
             <div class="story-card-header">
-              <span class="story-index">05 / Infrastructure</span>
-              <span class="story-tagline">[ Automation &amp; Resilience ]</span>
+              <span class="story-index" data-i18n="s05_idx">05 / Infrastructure</span>
+              <span class="story-tagline" data-i18n="s05_tag">[ Security · Observability · Automation ]</span>
             </div>
-            <h2 class="story-title">Cloud &amp; DevOps</h2>
+            <h2 class="story-title">Cloud &amp; DevSecOps</h2>
             <div class="story-body">
-              <p>
-                That low-level foundation naturally led me to infrastructure. I became fascinated with how systems surrounding applications are provisioned, monitored, scaled, and recovered.
+              <p data-i18n="s05_p1">
+                That low-level foundation naturally led me to infrastructure. I became fascinated with how systems surrounding applications are provisioned, hardened, observed, and recovered.
               </p>
-              <p>
-                Today I bring that same first-principles rigor to cloud architecture: building automated CI/CD pipelines, containerized environments, and declarative infrastructure that eliminate manual friction and failure points.
+              <p data-i18n="s05_p2">
+                Today I bring that same first-principles rigor to cloud architecture: building zero-trust serverless footprints, keyless OIDC pipelines, isolated container topologies, and evidence-first observability that eliminate manual friction and hidden failure modes.
               </p>
-              <p>
-                That practice is now backed by the <strong>AWS Certified Solutions Architect – Associate</strong> certification, which gave me a structured way to design an architecture around a given problem, weighing resilience, security and cost.
+              <p data-i18n="s05_p3">
+                That practice is backed by the <strong>AWS Certified Solutions Architect – Associate</strong> certification, providing a structured framework to weigh resilience, security boundaries, and cost around real operational problems.
                 <a
                   class="cert-link"
                   href="https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url"
@@ -1117,19 +1263,26 @@
             </div>
           </article>
 
-          <div class="story-divider">↓</div>
+          <div class="story-divider" aria-hidden="true">↓</div>
 
           <!-- 06 // TODAY (CLOSING CARD) -->
-          <article class="closing-card">
+          <article class="closing-card" id="today">
             <div class="story-card-header" style="border-bottom-color: rgba(216, 168, 104, 0.2);">
-              <span class="story-index">// Present Day</span>
-              <span class="story-tagline">[ Cloud · DevOps · Systems ]</span>
+              <span class="story-index" data-i18n="s06_idx">// Present Day</span>
+              <span class="story-tagline">[ Cloud · DevSecOps · Systems ]</span>
             </div>
-            <p class="closing-quote">
-              Today, I operate at the intersection of low-level systems, cloud infrastructure, and automation—turning complex, unpredictable failure modes into simpler, self-healing systems.
+            <p class="closing-quote" data-i18n="s06_quote">
+              Today, I operate at the intersection of low-level systems, cloud security, and automation—turning complex, unpredictable failure modes into simpler, observable, self-healing systems.
             </p>
-            <div class="closing-punchline">
+            <div class="closing-punchline" data-i18n="s06_punch">
               “I've spent most of my life operating in environments where uncertainty was the only constant. Engineering turned out to be another one.”
+            </div>
+
+            <div class="closing-footer">
+              <span class="closing-meta">Madrid · Bilbao · Remote</span>
+              <a href="projects.html" class="project-link" data-i18n="link_explore_systems">
+                Explore built systems →
+              </a>
             </div>
           </article>
 
@@ -1137,51 +1290,50 @@
       </div>
     </section>
 
-  </main>
-
-  <!-- =======================================================
-       FOOTER
-       ======================================================== -->
-
-  <footer>
     <div class="wrap">
-      <div class="footer-top">
-        <div>
-          <div class="footer-brand">
-            <span style="color: var(--text-dim);">Built for uncertainty.</span>
+      <!-- ===================================================
+            FOOTER
+            =================================================== -->
+      <footer>
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand">
+              <span style="color: var(--text-dim);" data-i18n="footer_tagline">Built for uncertainty.</span>
+            </div>
+            <div class="footer-contact-prompt">
+              <span data-i18n="footer_prompt">Have a system to build, debug or automate?</span> <button type="button" onclick="openContactCard()" data-i18n="footer_cta">Let's talk →</button>
+            </div>
           </div>
-          <div class="footer-contact-prompt">
-            Have a system to build, debug or automate? <a onclick="openContactCard()">Let's talk →</a>
+
+          <div class="footer-links">
+            <button type="button" onclick="openCvModal()">CV</button>
+            <a href="https://github.com/danoguer" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/daniel-nogueras/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:danoguer.dev@gmail.com">Email</a>
           </div>
         </div>
 
-        <div class="footer-links">
-          <button type="button" onclick="openCvModal()">CV</button>
-          <a href="https://github.com/danoguer" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/daniel-nogueras/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:danoguer.dev@gmail.com">Email</a>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Daniel Nogueras Del Río</span>
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        &copy; 2026 Daniel Nogueras Del Río
-      </div>
+      </footer>
     </div>
-  </footer>
+
+  </main>
 
   <!-- =======================================================
         CV SELECTION MODAL
         ======================================================== -->
 
-  <div id="cvOverlay" class="contact-card-overlay" onclick="handleCvOverlayClick(event)">
+  <div id="cvOverlay" class="contact-card-overlay" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" onclick="handleCvOverlayClick(event)">
     <div class="cv-modal-card">
       <div class="contact-card-header">
-        <div class="contact-card-title">// Select CV Language</div>
+        <div class="contact-card-title" id="cvModalTitle" data-i18n="modal_cv_title">// Select CV Language</div>
         <button type="button" class="contact-card-close" onclick="closeCvModal()" aria-label="Close">&times;</button>
       </div>
 
       <div class="cv-modal-options">
-        <a href="docs/CVEN.pdf" target="_blank" rel="noopener" class="cv-option-btn" onclick="closeCvModal()">
+        <a href="docs/CVEN.pdf" target="_blank" rel="noopener" class="cv-option-btn is-preferred" data-cv-lang="en" onclick="closeCvModal()">
           <div class="cv-option-info">
             <span class="cv-option-title">English</span>
             <span class="cv-option-sub">Cloud &amp; DevOps Engineer · PDF</span>
@@ -1189,7 +1341,7 @@
           <span class="cv-option-arrow">↗</span>
         </a>
 
-        <a href="docs/CVES.pdf" target="_blank" rel="noopener" class="cv-option-btn" onclick="closeCvModal()">
+        <a href="docs/CVES.pdf" target="_blank" rel="noopener" class="cv-option-btn" data-cv-lang="es" onclick="closeCvModal()">
           <div class="cv-option-info">
             <span class="cv-option-title">Español</span>
             <span class="cv-option-sub">Ingeniero Cloud &amp; DevOps · PDF</span>
@@ -1204,14 +1356,14 @@
         CONTACT CARD OVERLAY (MODAL)
         ======================================================== -->
 
-  <div id="contactOverlay" class="contact-card-overlay" onclick="handleOverlayClick(event)">
+  <div id="contactOverlay" class="contact-card-overlay" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" onclick="handleOverlayClick(event)">
     <div class="contact-card">
       <div class="contact-card-header">
-        <div class="contact-card-title">// Contact Form</div>
+        <div class="contact-card-title" id="contactModalTitle" data-i18n="modal_contact_title">// Contact Form</div>
         <button type="button" class="contact-card-close" onclick="closeContactCard()" aria-label="Close">&times;</button>
       </div>
 
-      <p class="contact-intro">
+      <p class="contact-intro" data-i18n="contact_intro">
         Have a system to build, debug or automate?
       </p>
 
@@ -1220,6 +1372,16 @@
         class="contact-form"
         onsubmit="submitContactForm(event)"
       >
+        <input
+          type="text"
+          id="contactWebsite"
+          name="website"
+          class="hp-field"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        >
+
         <div class="contact-row">
           <input
             type="text"
@@ -1251,6 +1413,7 @@
           type="submit"
           id="submitBtn"
           class="contact-submit"
+          data-i18n="contact_send"
         >
           Send message →
         </button>
@@ -1269,58 +1432,252 @@
         ======================================================== -->
 
   <script>
-    /* CV MODAL LOGIC */
-    function openCvModal() {
-      const overlay = document.getElementById("cvOverlay");
-      if (overlay) {
-        overlay.classList.add("active");
-        document.body.style.overflow = "hidden";
+    let currentLang = "en";
+    let lastFocusedElement = null;
+
+    const i18nStrings = {
+      en: {
+        nav_home: "Home",
+        nav_projects: "Projects",
+        nav_about: "About",
+        nav_contact: "Contact",
+
+        about_kicker: "// Personal Journey",
+        about_title: "Built for <span>uncertainty.</span>",
+        about_desc: "From professional competition and low-level C internals to resilient cloud infrastructure. Understanding the mental models that shape how I design, secure, and debug distributed systems.",
+
+        jump_01: "Perspective",
+        jump_03: "Poker",
+        jump_06: "Today",
+
+        sec_story: "// Trajectory",
+        cnt_story: "[ competition → foundations → infra ]",
+
+        s01_idx: "01 / Foundation",
+        s01_tag: "[ Mindset & Execution ]",
+        s01_title: "Perspective",
+        s01_p1: "My path into engineering wasn't linear. For a decade, I competed in environments where making fast decisions under pressure was a daily requirement.",
+        s01_p2: "That mindset naturally drew me toward <strong>systems engineering</strong>: understanding how things work under the hood, finding where they break, and building them to remain predictable and resilient.",
+
+        s02_idx: "02 / Competition",
+        s02_tag: "[ 5 Years Professional Esports ]",
+        s02_p1: "For five years, I competed professionally in <em>League of Legends</em> as <em>Eledion</em> across LLN (Latin America) and Superliga (Spain). It required relentless match analysis, macro strategy, and real-time execution under incomplete information.",
+        s02_p2: "Competing at the top level taught me to evaluate <strong>decision quality over short-term variance</strong>, while sharpening concise communication under high pressure. It laid the foundation for dissecting complex failure modes with structured, root-cause analysis.",
+
+        s03_idx: "03 / Risk Assessment",
+        s03_tag: "[ Quantitative Probability ]",
+        s03_title: "Professional Poker",
+        s03_p1: "Poker brought a different kind of competition: solo, probability-driven, and centered on strict risk management under incomplete data.",
+        s03_p2: "It reinforced a core principle that directly translates to distributed infrastructure: <strong>a good decision doesn't always yield a good short-term outcome, and a bad outcome doesn't mean the original architecture was wrong.</strong>",
+
+        s04_idx: "04 / Low-Level Core",
+        s04_tag: "[ Peer-to-Peer Systems Immersion ]",
+        s04_p1: "I entered <strong>42 School</strong> through <em>the Piscine</em>—a 26-day immersion bootcamp with zero lectures or manuals, spending 14-hour days debugging C code and peer-evaluating solutions strictly in POSIX terminal environments.",
+        s04_p2: "Moving into the main curriculum meant working directly with foundational low-level primitives: <strong>processes, heap memory allocation, signals, thread concurrency, POSIX sockets, and protocol handling</strong>. It built a hands-on mental model of how operating systems and networks behave when things fail.",
+
+        s05_idx: "05 / Infrastructure",
+        s05_tag: "[ Security · Observability · Automation ]",
+        s05_p1: "That low-level foundation naturally led me to infrastructure. I became fascinated with how systems surrounding applications are provisioned, hardened, observed, and recovered.",
+        s05_p2: "Today I bring that same first-principles rigor to cloud architecture: building zero-trust serverless footprints, keyless OIDC pipelines, isolated container topologies, and evidence-first observability that eliminate manual friction and hidden failure modes.",
+        s05_p3: "That practice is backed by the <strong>AWS Certified Solutions Architect – Associate</strong> certification, providing a structured framework to weigh resilience, security boundaries, and cost around real operational problems. <a class=\"cert-link\" href=\"https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url\" target=\"_blank\" rel=\"noopener\">Verify on Credly ↗</a>",
+
+        s06_idx: "// Present Day",
+        s06_quote: "Today, I operate at the intersection of low-level systems, cloud security, and automation—turning complex, unpredictable failure modes into simpler, observable, self-healing systems.",
+        s06_punch: "“I've spent most of my life operating in environments where uncertainty was the only constant. Engineering turned out to be another one.”",
+        link_explore_systems: "Explore built systems →",
+
+        modal_cv_title: "// Select CV Language",
+        modal_contact_title: "// Contact Form",
+        footer_tagline: "Built for uncertainty.",
+        footer_prompt: "Have a system to build, debug or automate?",
+        footer_cta: "Let's talk →",
+        contact_intro: "Have a system to build, debug or automate?",
+        contact_send: "Send message →",
+        ph_name: "name",
+        ph_email: "email",
+        ph_msg: "message..."
+      },
+      es: {
+        nav_home: "Inicio",
+        nav_projects: "Proyectos",
+        nav_about: "Sobre mí",
+        nav_contact: "Contacto",
+
+        about_kicker: "// Trayectoria Personal",
+        about_title: "Diseñado para la <span>incertidumbre.</span>",
+        about_desc: "Desde la competición profesional y los fundamentos de bajo nivel en C hasta la infraestructura cloud resiliente. Los modelos mentales que guían cómo diseño, aseguro y depuro sistemas distribuidos.",
+
+        jump_01: "Perspectiva",
+        jump_03: "Póker",
+        jump_06: "Hoy",
+
+        sec_story: "// Trayectoria",
+        cnt_story: "[ competición → fundamentos → infra ]",
+
+        s01_idx: "01 / Base",
+        s01_tag: "[ Mentalidad y Ejecución ]",
+        s01_title: "Perspectiva",
+        s01_p1: "Mi camino hacia la ingeniería no fue lineal. Durante una década competí en entornos donde tomar decisiones rápidas bajo presión era una exigencia diaria.",
+        s01_p2: "Esa mentalidad me llevó de forma natural hacia la <strong>ingeniería de sistemas</strong>: entender qué ocurre debajo del capó, encontrar dónde fallan las piezas y construirlas para que sean predecibles y resilientes.",
+
+        s02_idx: "02 / Competición",
+        s02_tag: "[ 5 Años en Esports Profesionales ]",
+        s02_p1: "Durante cinco años competí profesionalmente en <em>League of Legends</em> como <em>Eledion</em> en LLN (Latinoamérica) y Superliga (España). Exigía análisis continuo de partidas, estrategia macro y ejecución en tiempo real bajo información incompleta.",
+        s02_p2: "Competir al máximo nivel me enseñó a evaluar la <strong>calidad de las decisiones por encima de la varianza a corto plazo</strong>, además de afinar la comunicación concisa bajo alta presión. Sentó las bases para diseccionar fallos complejos mediante análisis estructurado de causa raíz.",
+
+        s03_idx: "03 / Gestión de Riesgo",
+        s03_tag: "[ Probabilidad Cuantitativa ]",
+        s03_title: "Póker Profesional",
+        s03_p1: "El póker aportó un tipo distinto de competición: individual, guiada por probabilidades y centrada en una gestión estricta del riesgo con datos incompletos.",
+        s03_p2: "Reforzó un principio clave que se traslada directamente a la infraestructura distribuida: <strong>una buena decisión no siempre produce un buen resultado a corto plazo, y un mal resultado no significa que la arquitectura original fuera errónea.</strong>",
+
+        s04_idx: "04 / Núcleo de Bajo Nivel",
+        s04_tag: "[ Inmersión Peer-to-Peer en Sistemas ]",
+        s04_p1: "Entré en <strong>42 School</strong> a través de <em>la Piscina</em>—un bootcamp de inmersión de 26 días sin clases ni manuales, dedicando jornadas de 14 horas a depurar código en C y evaluar soluciones entre compañeros estrictamente en entornos POSIX.",
+        s04_p2: "Avanzar en el currículo principal implicó trabajar directamente con primitivas fundamentales: <strong>procesos, gestión de memoria dinámica, señales, concurrencia con hilos, sockets POSIX y protocolos de red</strong>. Construyó un modelo mental práctico de cómo se comportan los sistemas operativos y las redes cuando fallan.",
+
+        s05_idx: "05 / Infraestructura",
+        s05_tag: "[ Seguridad · Observabilidad · Automatización ]",
+        s05_p1: "Esa base de bajo nivel me condujo de forma natural hacia la infraestructura. Me fascinó cómo se aprovisionan, endurecen, observan y recuperan los sistemas que rodean a las aplicaciones.",
+        s05_p2: "Hoy aplico ese mismo rigor desde primeros principios a la arquitectura cloud: diseñando despliegues serverless zero-trust, pipelines OIDC sin claves estáticas, topologías de contenedores aisladas y observabilidad basada en evidencia que eliminan fricción manual y modos de fallo ocultos.",
+        s05_p3: "Esta práctica está respaldada por la certificación <strong>AWS Certified Solutions Architect – Associate</strong>, que aporta un marco estructurado para equilibrar resiliencia, fronteras de seguridad y coste frente a problemas operativos reales. <a class=\"cert-link\" href=\"https://www.credly.com/badges/2edf2018-f4a1-4cdf-b56a-16af14dbb0e6/public_url\" target=\"_blank\" rel=\"noopener\">Verificar en Credly ↗</a>",
+
+        s06_idx: "// Actualidad",
+        s06_quote: "Hoy trabajo en la intersección entre sistemas de bajo nivel, seguridad cloud y automatización—transformando modos de fallo complejos e impredecibles en sistemas más simples, observables y autorreparables.",
+        s06_punch: "“He pasado la mayor parte de mi vida operando en entornos donde la incertidumbre era la única constante. La ingeniería resultó ser otro más.”",
+        link_explore_systems: "Explorar sistemas construidos →",
+
+        modal_cv_title: "// Seleccionar idioma del CV",
+        modal_contact_title: "// Formulario de contacto",
+        footer_tagline: "Diseñado para la incertidumbre.",
+        footer_prompt: "¿Tienes un sistema que construir, depurar o automatizar?",
+        footer_cta: "Hablemos →",
+        contact_intro: "¿Tienes un sistema que construir, depurar o automatizar?",
+        contact_send: "Enviar mensaje →",
+        ph_name: "nombre",
+        ph_email: "email",
+        ph_msg: "mensaje..."
+      }
+    };
+
+    function setLanguage(lang) {
+      if (!i18nStrings[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      try {
+        localStorage.setItem("portfolio_lang", lang);
+      } catch (e) {}
+
+      document.querySelectorAll(".lang-opt").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const dict = i18nStrings[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const nameInput = document.getElementById("contactName");
+      const emailInput = document.getElementById("contactEmail");
+      const msgInput = document.getElementById("contactMessage");
+      if (nameInput) nameInput.placeholder = dict.ph_name;
+      if (emailInput) emailInput.placeholder = dict.ph_email;
+      if (msgInput) msgInput.placeholder = dict.ph_msg;
+
+      document.querySelectorAll(".cv-option-btn").forEach((opt) => {
+        opt.classList.toggle("is-preferred", opt.dataset.cvLang === lang);
+      });
+    }
+
+    /* FOCUS TRAP & OVERLAY HELPERS */
+    function getActiveOverlay() {
+      return document.querySelector(".contact-card-overlay.active");
+    }
+
+    function trapFocusInModal(event) {
+      if (event.key !== "Tab") return;
+      const overlay = getActiveOverlay();
+      if (!overlay) return;
+
+      const focusable = Array.from(
+        overlay.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]):not(.hp-field), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     }
 
-    function closeCvModal() {
-      const overlay = document.getElementById("cvOverlay");
-      if (overlay) {
-        overlay.classList.remove("active");
-        document.body.style.overflow = "";
+    function openOverlayWithFocus(overlay, initialFocusEl) {
+      if (!overlay) return;
+      lastFocusedElement = document.activeElement;
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+      const target = initialFocusEl || overlay.querySelector(".contact-card-close");
+      if (target) target.focus();
+    }
+
+    function closeOverlayAndRestoreFocus(overlay) {
+      if (!overlay) return;
+      overlay.classList.remove("active");
+      document.body.style.overflow = "";
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+        lastFocusedElement = null;
       }
+    }
+
+    /* CV MODAL LOGIC */
+    function openCvModal() {
+      openOverlayWithFocus(document.getElementById("cvOverlay"));
+    }
+
+    function closeCvModal() {
+      closeOverlayAndRestoreFocus(document.getElementById("cvOverlay"));
     }
 
     function handleCvOverlayClick(event) {
       const overlay = document.getElementById("cvOverlay");
-      if (event.target === overlay) {
-        closeCvModal();
-      }
+      if (event.target === overlay) closeCvModal();
     }
 
     /* CONTACT MODAL LOGIC */
     function openContactCard() {
       const overlay = document.getElementById("contactOverlay");
-      if (overlay) {
-        overlay.classList.add("active");
-        document.body.style.overflow = "hidden";
-      }
+      const nameInput = document.getElementById("contactName");
+      openOverlayWithFocus(overlay, nameInput);
     }
 
     function closeContactCard() {
-      const overlay = document.getElementById("contactOverlay");
-      if (overlay) {
-        overlay.classList.remove("active");
-        document.body.style.overflow = "";
-      }
+      closeOverlayAndRestoreFocus(document.getElementById("contactOverlay"));
     }
 
     function handleOverlayClick(event) {
       const overlay = document.getElementById("contactOverlay");
-      if (event.target === overlay) {
-        closeContactCard();
-      }
+      if (event.target === overlay) closeContactCard();
     }
 
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeContactCard();
         closeCvModal();
+      } else {
+        trapFocusInModal(e);
       }
     });
 
@@ -1328,9 +1685,21 @@
     async function submitContactForm(event) {
       event.preventDefault();
 
-      const lambdaUrl = "https://ewifkwwcdg6vpunx2rn5hrojti0napqh.lambda-url.eu-west-1.on.aws/";
+      const honeypot = document.getElementById("contactWebsite");
       const submitBtn = document.getElementById("submitBtn");
       const statusDiv = document.getElementById("formStatus");
+      const dict = i18nStrings[currentLang] || i18nStrings.en;
+
+      if (honeypot && honeypot.value.trim() !== "") {
+        statusDiv.innerText = currentLang === "es"
+          ? "> Mensaje enviado correctamente. Te responderé pronto."
+          : "> Payload transmitted successfully. I will be in touch.";
+        statusDiv.className = "form-status success";
+        document.getElementById("contactForm").reset();
+        return;
+      }
+
+      const lambdaUrl = "https://ewifkwwcdg6vpunx2rn5hrojti0napqh.lambda-url.eu-west-1.on.aws/";
 
       const payload = {
         name: document.getElementById("contactName").value,
@@ -1339,7 +1708,7 @@
       };
 
       submitBtn.disabled = true;
-      submitBtn.innerText = "Transmitting...";
+      submitBtn.innerText = currentLang === "es" ? "Transmitiendo..." : "Transmitting...";
       statusDiv.innerText = "";
       statusDiv.className = "form-status";
 
@@ -1351,23 +1720,39 @@
         });
 
         if (response.ok) {
-          statusDiv.innerText = "> Payload transmitted successfully. I will be in touch.";
+          statusDiv.innerText = currentLang === "es"
+            ? "> Mensaje enviado correctamente. Te responderé pronto."
+            : "> Payload transmitted successfully. I will be in touch.";
           statusDiv.classList.add("success");
           document.getElementById("contactForm").reset();
         } else if (response.status === 429) {
-          statusDiv.innerText = "> Submission limit reached. Please try again later.";
+          statusDiv.innerText = currentLang === "es"
+            ? "> Límite de envíos alcanzado. Inténtalo más tarde."
+            : "> Submission limit reached. Please try again later.";
           statusDiv.classList.add("error");
         } else {
           throw new Error("Transmission failed.");
         }
       } catch (error) {
-        statusDiv.innerText = "> Transmission error. Please email directly to danoguer.dev@gmail.com";
+        statusDiv.innerText = currentLang === "es"
+          ? "> Error de envío. Escribe directamente a danoguer.dev@gmail.com"
+          : "> Transmission error. Please email directly to danoguer.dev@gmail.com";
         statusDiv.classList.add("error");
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerText = "Send message →";
+        submitBtn.innerText = dict.contact_send;
       }
     }
+
+    /* INITIALIZE SAVED LANGUAGE */
+    (function initLanguage() {
+      try {
+        const saved = localStorage.getItem("portfolio_lang");
+        if (saved && i18nStrings[saved]) {
+          setLanguage(saved);
+        }
+      } catch (e) {}
+    })();
   </script>
 
 </body>

@@ -16,8 +16,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/aws"
 	"github.com/aws/aws-sdk-go-v2/config"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb"
-	"github.com/aws/aws-sdk-go-v2/service/ses"
-	"github.com/aws/aws-sdk-go-v2/service/ses/types"
+	"github.com/aws/aws-sdk-go-v2/service/sns"
 )
 
 type ContactRequest struct {
@@ -33,7 +32,11 @@ const (
 	maxContactMessageLength = 4000
 )
 
-var sesClient *ses.Client
+type contactNotifier interface {
+	Publish(ctx context.Context, params *sns.PublishInput, optFns ...func(*sns.Options)) (*sns.PublishOutput, error)
+}
+
+var snsClient contactNotifier
 var contactLimiter contactRateLimiter
 var initializationErr error
 
@@ -44,10 +47,14 @@ func init() {
 		return
 	}
 
-	sesClient = ses.NewFromConfig(cfg)
+	snsClient = sns.NewFromConfig(cfg)
 	tableName := os.Getenv("RATE_LIMIT_TABLE")
 	if tableName == "" {
 		initializationErr = errors.New("RATE_LIMIT_TABLE is not configured")
+		return
+	}
+	if os.Getenv("SNS_TOPIC_ARN") == "" {
+		initializationErr = errors.New("SNS_TOPIC_ARN is not configured")
 		return
 	}
 
@@ -89,30 +96,16 @@ func handler(ctx context.Context, request events.LambdaFunctionURLRequest) (even
 		return events.LambdaFunctionURLResponse{StatusCode: 400, Headers: headers, Body: "Invalid request"}, nil
 	}
 
-	sender := os.Getenv("SENDER_EMAIL")
-
-	input := &ses.SendEmailInput{
-		Destination: &types.Destination{
-			ToAddresses: []string{sender},
-		},
-		ReplyToAddresses: []string{req.Email},
-		Message: &types.Message{
-			Subject: &types.Content{
-				Data: aws.String(fmt.Sprintf("[Portfolio] Nuevo mensaje de %s", req.Name)),
-			},
-			Body: &types.Body{
-				Text: &types.Content{
-					Data: aws.String(fmt.Sprintf("Remitente: %s\nEmail: %s\n\nMensaje:\n%s", req.Name, req.Email, req.Message)),
-				},
-			},
-		},
-		Source: aws.String(sender),
+	input := &sns.PublishInput{
+		TopicArn: aws.String(os.Getenv("SNS_TOPIC_ARN")),
+		Subject:  aws.String("[Portfolio] Nuevo mensaje"),
+		Message:  aws.String(fmt.Sprintf("Remitente: %s\nEmail: %s\n\nMensaje:\n%s", req.Name, req.Email, req.Message)),
 	}
 
-	_, err = sesClient.SendEmail(ctx, input)
+	_, err = snsClient.Publish(ctx, input)
 	if err != nil {
-		fmt.Printf("Error enviando email con SES: %v\n", err)
-		return events.LambdaFunctionURLResponse{StatusCode: 500, Body: "Error sending email", Headers: headers}, nil
+		fmt.Printf("Error publicando mensaje en SNS: %v\n", err)
+		return events.LambdaFunctionURLResponse{StatusCode: 500, Body: "Error sending message", Headers: headers}, nil
 	}
 
 	return events.LambdaFunctionURLResponse{

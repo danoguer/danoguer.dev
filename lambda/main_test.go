@@ -7,6 +7,8 @@ import (
 	"testing"
 
 	"github.com/aws/aws-lambda-go/events"
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/service/sns"
 )
 
 func TestParseContactRequest(t *testing.T) {
@@ -68,6 +70,52 @@ func setContactLimiterForTest(t *testing.T, limiter contactRateLimiter) {
 	t.Cleanup(func() {
 		contactLimiter, initializationErr = previousLimiter, previousErr
 	})
+}
+
+type fakeContactNotifier struct {
+	input *sns.PublishInput
+	err   error
+}
+
+func (notifier *fakeContactNotifier) Publish(_ context.Context, input *sns.PublishInput, _ ...func(*sns.Options)) (*sns.PublishOutput, error) {
+	notifier.input = input
+	return &sns.PublishOutput{}, notifier.err
+}
+
+func setContactNotifierForTest(t *testing.T, notifier contactNotifier) {
+	t.Helper()
+	previousNotifier := snsClient
+	snsClient = notifier
+	t.Cleanup(func() {
+		snsClient = previousNotifier
+	})
+}
+
+func TestHandlerPublishesContactRequestToSNS(t *testing.T) {
+	t.Setenv("SNS_TOPIC_ARN", "arn:aws:sns:eu-west-1:123456789012:contact-notifications")
+	limiter := &fakeContactRateLimiter{allowed: true}
+	notifier := &fakeContactNotifier{}
+	setContactLimiterForTest(t, limiter)
+	setContactNotifierForTest(t, notifier)
+
+	var request events.LambdaFunctionURLRequest
+	if err := json.Unmarshal([]byte(`{"version":"2.0","requestContext":{"http":{"method":"POST","sourceIp":"203.0.113.8"}},"body":"{\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\",\"message\":\"Hello!\"}"}`), &request); err != nil {
+		t.Fatal(err)
+	}
+
+	response, err := handler(context.Background(), request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response.StatusCode != 200 {
+		t.Fatalf("handler() status = %d, want 200", response.StatusCode)
+	}
+	if got, want := aws.ToString(notifier.input.TopicArn), "arn:aws:sns:eu-west-1:123456789012:contact-notifications"; got != want {
+		t.Fatalf("published topic ARN = %q, want %q", got, want)
+	}
+	if got, want := aws.ToString(notifier.input.Message), "Remitente: Ada Lovelace\nEmail: ada@example.com\n\nMensaje:\nHello!"; got != want {
+		t.Fatalf("published message = %q, want %q", got, want)
+	}
 }
 
 func TestHandlerRejectsNonPostMethods(t *testing.T) {

@@ -25,14 +25,14 @@ The system is designed around immutable deployments, zero long-lived credentials
            [ Lambda Function URL (ARM64 / Go) ]
                            │
                            ▼
-                 [ Amazon SES / CloudWatch ]
+                   [ Amazon SNS / CloudWatch ]
 ```
 
 ### Key Components
 
 - **Edge Delivery & CDN** — CloudFront distribution with HTTPS redirection, TLS 1.2+ minimum protocol, a custom caching policy, and automatic cache invalidation on deployment.
 - **Origin Isolation** — Private S3 bucket hosting static assets, fully blocked from public access via S3 Public Access Block and restricted strictly to CloudFront using **Origin Access Control (OAC)** with SigV4.
-- **Serverless Backend** — Custom Go runtime (`provided.al2023` on **ARM64**) deployed on AWS Lambda with a public **Function URL**, CORS handling, and Amazon SES integration for contact submissions.
+- **Serverless Backend** — Custom Go runtime (`provided.al2023` on **ARM64**) deployed on AWS Lambda with a public **Function URL**, CORS handling, and Amazon SNS for contact submissions. The notification topic is provisioned in Terraform; its subscriptions are managed outside the repository.
 - **DNS & SSL/TLS** — Route 53 hosted zone managing DNS records (`A` and `AAAA` IPv6 alias) and ACM multi-region SSL certificates with automated DNS validation.
 - **CI/CD & Security** — GitHub Actions integration using **OpenID Connect (OIDC)** federated identity, eliminating the need for long-lived AWS IAM access keys in repository secrets.
 - **State Management** — Remote Terraform backend stored in an encrypted S3 bucket with native state locking via DynamoDB.
@@ -44,7 +44,7 @@ The system is designed around immutable deployments, zero long-lived credentials
 | Domain | Technologies |
 |---|---|
 | **IaC / Automation** | Terraform, GitHub Actions (OIDC) |
-| **Cloud (AWS)** | CloudFront, S3 (OAC), Route 53, ACM, Lambda, SES, IAM, DynamoDB, CloudWatch |
+| **Cloud (AWS)** | CloudFront, S3 (OAC), Route 53, ACM, Lambda, SNS, IAM, DynamoDB, CloudWatch |
 | **Backend / Runtime** | Go (custom ARM64 binary / `bootstrap`) |
 | **Frontend** | Vanilla HTML5, CSS3 (modern design system), Vanilla JavaScript |
 
@@ -108,4 +108,3 @@ This project is licensed under the [MIT License](LICENSE).
 - Portfolio: [danoguer.me](https://danoguer.me)
 - GitHub: [@danoguer](https://github.com/danoguer)
 - LinkedIn: [in/daniel-nogueras](https://linkedin.com/in/daniel-nogueras)
-- Email: [danoguer.dev@gmail.com](mailto:danoguer.dev@gmail.com)

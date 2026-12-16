@@ -62,38 +62,35 @@ func init() {
 }
 
 func handler(ctx context.Context, request events.LambdaFunctionURLRequest) (events.LambdaFunctionURLResponse, error) {
-	headers := map[string]string{
-		"Access-Control-Allow-Origin":  "*",
-		"Access-Control-Allow-Methods": "POST, OPTIONS",
-		"Access-Control-Allow-Headers": "Content-Type",
-	}
-
 	if request.RequestContext.HTTP.Method == "OPTIONS" {
-		return events.LambdaFunctionURLResponse{StatusCode: 200, Headers: headers}, nil
+		return events.LambdaFunctionURLResponse{StatusCode: 200}, nil
 	}
 
 	if request.RequestContext.HTTP.Method != "POST" {
-		headers["Allow"] = "POST, OPTIONS"
-		return events.LambdaFunctionURLResponse{StatusCode: 405, Headers: headers, Body: "Method not allowed"}, nil
+		return events.LambdaFunctionURLResponse{
+			StatusCode: 405,
+			Headers:    map[string]string{"Allow": "POST, OPTIONS"},
+			Body:       "Method not allowed",
+		}, nil
 	}
 
 	if initializationErr != nil {
 		fmt.Printf("Error inicializando el formulario de contacto: %v\n", initializationErr)
-		return events.LambdaFunctionURLResponse{StatusCode: 500, Headers: headers, Body: "Unable to process request"}, nil
+		return events.LambdaFunctionURLResponse{StatusCode: 500, Body: "Unable to process request"}, nil
 	}
 
 	allowed, err := contactLimiter.Allow(ctx, request.RequestContext.HTTP.SourceIP)
 	if err != nil {
 		fmt.Printf("Error aplicando rate limit al formulario: %v\n", err)
-		return events.LambdaFunctionURLResponse{StatusCode: 500, Headers: headers, Body: "Unable to process request"}, nil
+		return events.LambdaFunctionURLResponse{StatusCode: 500, Body: "Unable to process request"}, nil
 	}
 	if !allowed {
-		return events.LambdaFunctionURLResponse{StatusCode: 429, Headers: headers, Body: "Too many requests. Try again later."}, nil
+		return events.LambdaFunctionURLResponse{StatusCode: 429, Body: "Too many requests. Try again later."}, nil
 	}
 
 	req, err := parseContactRequest(request.Body)
 	if err != nil {
-		return events.LambdaFunctionURLResponse{StatusCode: 400, Headers: headers, Body: "Invalid request"}, nil
+		return events.LambdaFunctionURLResponse{StatusCode: 400, Body: "Invalid request"}, nil
 	}
 
 	input := &sns.PublishInput{
@@ -105,12 +102,11 @@ func handler(ctx context.Context, request events.LambdaFunctionURLRequest) (even
 	_, err = snsClient.Publish(ctx, input)
 	if err != nil {
 		fmt.Printf("Error publicando mensaje en SNS: %v\n", err)
-		return events.LambdaFunctionURLResponse{StatusCode: 500, Body: "Error sending message", Headers: headers}, nil
+		return events.LambdaFunctionURLResponse{StatusCode: 500, Body: "Error sending message"}, nil
 	}
 
 	return events.LambdaFunctionURLResponse{
 		StatusCode: 200,
-		Headers:    headers,
 		Body:       "Message sent successfully!",
 	}, nil
 }

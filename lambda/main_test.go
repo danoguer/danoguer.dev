@@ -170,6 +170,9 @@ func TestHandlerDoesNotRateLimitCorsPreflight(t *testing.T) {
 	if response.StatusCode != 200 {
 		t.Fatalf("handler() status = %d, want 200", response.StatusCode)
 	}
+	if response.Headers["Access-Control-Allow-Origin"] != "" {
+		t.Fatal("handler() should leave CORS headers to the Lambda Function URL configuration")
+	}
 	if limiter.calls != 0 {
 		t.Fatalf("rate limiter calls = %d, want 0", limiter.calls)
 	}

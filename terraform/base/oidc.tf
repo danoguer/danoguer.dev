@@ -94,6 +94,12 @@ data "aws_iam_policy_document" "github_actions_plan" {
   }
 
   statement {
+    sid       = "ReadCloudWatchLogGroups"
+    actions   = ["logs:DescribeLogGroups"]
+    resources = ["*"]
+  }
+
+  statement {
     sid       = "ReadPortfolioCertificate"
     actions   = ["acm:DescribeCertificate", "acm:ListTagsForCertificate"]
     resources = ["arn:aws:acm:us-east-1:${data.aws_caller_identity.current.account_id}:certificate/*"]
@@ -125,7 +131,8 @@ data "aws_iam_policy_document" "github_actions_plan" {
       "lambda:GetFunctionConfiguration",
       "lambda:GetFunctionUrlConfig",
       "lambda:GetPolicy",
-      "lambda:ListTags"
+      "lambda:ListTags",
+      "lambda:ListVersionsByFunction"
     ]
     resources = [
       "arn:aws:lambda:eu-west-1:${data.aws_caller_identity.current.account_id}:function:aws-portfolio-contact-backend",
@@ -160,9 +167,19 @@ data "aws_iam_policy_document" "github_actions_plan" {
   }
 
   statement {
-    sid       = "ReadContactRateLimitTable"
-    actions   = ["dynamodb:DescribeTable", "dynamodb:ListTagsOfResource"]
+    sid = "ReadContactRateLimitTable"
+    actions = [
+      "dynamodb:DescribeTable",
+      "dynamodb:DescribeContinuousBackups",
+      "dynamodb:ListTagsOfResource"
+    ]
     resources = ["arn:aws:dynamodb:eu-west-1:${data.aws_caller_identity.current.account_id}:table/aws-portfolio-contact-rate-limit"]
+  }
+
+  statement {
+    sid       = "ReadContactNotificationsTopic"
+    actions   = ["sns:GetTopicAttributes"]
+    resources = ["arn:aws:sns:eu-west-1:${data.aws_caller_identity.current.account_id}:aws-portfolio-contact-notifications"]
   }
 }
 

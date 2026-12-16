@@ -40,25 +40,6 @@ jobs:
         GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o bootstrap .
       working-directory: ./lambda
 
-    - name: Diagnose OIDC claims
-      uses: actions/github-script@v7
-      env:
-        AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
-      with:
-        script: |
-          const token = await core.getIDToken("sts.amazonaws.com");
-          const claims = JSON.parse(
-            Buffer.from(token.split(".")[1], "base64url").toString()
-          );
-          core.info(JSON.stringify({
-            issuer: claims.iss,
-            audience: claims.aud,
-            subject: claims.sub,
-            roleArnMatchesExpected:
-              process.env.AWS_ROLE_ARN ===
-              "arn:aws:iam::301142909784:role/github-actions-danoguer-dev-role"
-          }, null, 2));
-
     - name: Configure AWS Credentials via OIDC
       uses: aws-actions/configure-aws-credentials@v4
       with:

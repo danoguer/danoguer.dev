@@ -25,7 +25,7 @@ data "aws_iam_policy_document" "github_actions_assume_role" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:danoguer/danoguer.dev:ref:refs/heads/main"]
+      values   = ["repo:danoguer@207016826/danoguer.dev@1329529535:ref:refs/heads/main"]
     }
   }
 }
